@@ -4,7 +4,8 @@
     "references": [
         "ClashTico.Domain",
         "ClashTico.Application",
-        "ClashTico.Infrastructure"
+        "ClashTico.Infrastructure",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

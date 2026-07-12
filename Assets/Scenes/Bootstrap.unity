@@ -291,7 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e3c7ae9d6e7b8a1d910e2f6351744a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cardCatalog: {fileID: 0}
+  _cardCatalog: {fileID: 11400000, guid: 43ec59a386b6cab19a2443e587cbafb5, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
