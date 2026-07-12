@@ -262,10 +262,18 @@ sirven a propósitos diferentes.
 **Uso**: splash screen, loading screen, ficha de carta expandida, marketing
 **Resolución**: 1024x1024 o 2048x2048 px
 
-Ejemplo para **La Llorona**:
+⚠️ **Lección aprendida**: la primera versión de este prompt incluía
+"Background shows dark tropical trees and a full moon" — los modelos
+generaban escenario completo. **No incluyas entorno**; el personaje
+debe ir **aislado** sobre fondo plano. Si querés escena, combínala
+con Photoshop después.
+
+Ejemplo para **La Llorona** (versión corregida, **sin fondo**):
 
 ```
-Stylized dark fantasy character portrait,
+Stylized dark fantasy character portrait, isolated on plain flat
+solid color background (no scenery, no landscape, no environment,
+no trees, no sky, no ground, no horizon, no moon, no river),
 hand-painted game art,
 inspired by Clash Royale readability and Hades character art,
 high silhouette clarity with flowing dress and trailing mist,
@@ -278,32 +286,44 @@ flatshaded volume with painterly detail (3+ levels:
 shadow, base, mid, highlight),
 for a collectible strategy game.
 
-Costa Rican folklore character, La Llorona — full body character
-illustration.
+Costa Rican folklore character, La Llorona — single character,
+isolated figure, full body visible from head to feet with some padding
+around.
 
-Female spirit floating inches above a moonlit tropical forest path,
-wearing a tattered ethereal white dress that trails like fog at the
-hem. Extremely long flowing black hair with blue-tinted tips
-spreading around her shoulders and behind her as if underwater.
-Her hands are open, palms down, fingers splayed in a mournful
-reaching gesture. A glowing cyan/blue mist aura wraps around her
-feet and rises upward.
+Female ghost spirit floating slightly above ground, wearing a
+tattered ghostly white dress with a ragged hem that fades into mist
+near her feet. Extremely long flowing black hair with blue-tinted
+tips spreading around her shoulders. Her hands are open, palms down,
+fingers splayed in a mournful reaching gesture. A glowing cyan/blue
+mist aura wraps around her feet only and rises a little upward.
 
 Expression: sad, dignified, slightly terrifying. Wide downcast eyes
 with faint tears, soft sorrowful mouth. Never comical. Never a meme.
+Respectful representation of Costa Rican folklore.
 
-She walks along the bank of an unseen river — implied by the mist.
-Background shows dark tropical trees and a full moon behind her.
-Floating wisps of spirit-light trail in her wake.
+Approachable, not grotesque. Ethereal and mournful, never comical
+or meme-like.
 
-Night/nocturnal atmosphere. Tropical Costa Rican forest environment.
-Moonlit and foggy.
+Background: SINGLE solid color, simple flat color, completely uniform
+(no gradient, no scenery, no objects, no foliage, no atmosphere,
+no fog, no mist in the background — the cyan mist exists only around
+the character's feet as part of her design).
 
-Approachable, not grotesque. Ethereal and mournful.
+Lighting: front-lit, even illumination across the character to keep
+all details visible. Subject sits fully inside the frame with margin
+on all sides (no cropping).
 
-No text, no watermark, no UI elements.
-Recommended size: 1024x1024 or 2048x2048 px.
-Vertical or square composition.
+Optional: subtle ambient occlusion under the feet only (soft shadow
+contact). NO other environmental lighting.
+
+No text, no watermark, no UI elements, no frame, no card border.
+
+Format: PNG with TRANSPARENT background OR simple solid pastel color
+background (NOT white, NOT black — use warm grey or pale cyan to
+contrast with the character's palette).
+
+Recommended size: 1024x1024 or 2048x2048 px. Square composition.
+Vertical or 4:5 ratio acceptable.
 ```
 
 #### Prompt 2 — Sprite de juego (gameplay-ready)
@@ -311,10 +331,17 @@ Vertical or square composition.
 **Uso**: arena de batalla, preview de mano, colección
 **Resolución**: 256x256 px exactos, fondo transparente
 
-Ejemplo para **La Llorona**:
+⚠️ **Lección aprendida**: especificar "soft cream or warm grey
+background" en el prompt anterior hacía que el modelo generara
+ese fondo. Para sprites de juego **debe haber transparencia real**.
+Si el modelo no soporta transparencia, exportar a PNG y quitar el
+fondo en Photoshop/GIMP/Shoebox.
+
+Ejemplo para **La Llorona** (versión reforzada):
 
 ```
-Stylized dark fantasy character sprite,
+Stylized dark fantasy character sprite, isolated on plain
+transparent/solid color background,
 hand-painted game art,
 inspired by Clash Royale character sprites,
 high silhouette clarity readable at 64x64 px when scaled down,
@@ -330,7 +357,7 @@ flatshaded volume (3 levels max: shadow, base, highlight),
 for a collectible strategy game character sprite.
 
 Costa Rican folklore character, La Llorona — game sprite for a
-collectible card.
+collectible card. SINGLE character, isolated.
 
 Female ghost spirit standing in a translucent floaty pose, wearing a
 tattered ghostly white dress with ragged hem that fades into mist
@@ -348,17 +375,19 @@ must be recognizable even in grayscale and even when scaled to
 Total color count: max 4 colors (white dress, black hair, cyan/blue
 mist, faint blue accents).
 
-Night/nocturnal atmosphere. Soft cream or warm grey background
-(NOT pure white) so the white dress stays visible.
+Background: TRANSPARENT or simple flat single color (no scenery,
+no environment, no characters around, no other objects).
 
 Approachable, not grotesque. Sad and dignified, never comical,
 never meme-like.
 
+Composition: subject fully inside the frame with margin on all sides
+(no cropping, no head cut off). Padding ~28px.
+
 No text, no watermark, no UI elements, no border, no card frame.
-Required: 256x256 px exactly, transparent background,
+
+Required output: 256x256 px exactly, transparent background,
 PNG with alpha channel.
-The character should fit within 200x240 px of the canvas,
-with 28px padding all around.
 ```
 
 ### Workflow recomendado
@@ -368,6 +397,21 @@ with 28px padding all around.
 2. **Usar la illustration como referencia** para el prompt 2 (sprite)
 3. **Generar 3-5 variantes del sprite** con el mismo prompt 2
 4. **Aplicar Checklist §15** antes de aprobar cualquiera
+
+### 12.5 Lecciones aprendidas (errores de prompt)
+
+⚠️ Errores comunes al usar estos prompts en generadores IA:
+
+| ❌ Error | ✅ Solución |
+|---------|------------|
+| "Background shows dark tropical trees..." → agrega escenario | Cambiar a "isolated on plain flat solid color background" + lista exhaustiva de exclusiones (no scenery, no forest, no moon, etc.) |
+| "soft cream background" → produce background visible | Especificar TRANSPARENT background. Si el modelo no soporta, generar con fondo sólido simple y remover post-proceso |
+| "vivid colors" sin cuantificar → paleta saturada | Especificar "vivid colors **with limited palette: 1 dominant + 2 secondary max**" |
+| "high quality" solo → a veces no ayuda | Agregar "for a collectible strategy game" + "inspired by Clash Royale" para anclar el contexto |
+| "dignified but terrifying" → variados resultados | Lista explícita: "sorrowful mouth, downcast eyes, soft gesture. Never comical. Never a meme." |
+| "beautiful, mystical" → inconsistente | Usar la TABLA §7 (silueta + color + elemento icónico) como referencia en lugar de describir de nuevo |
+
+**Regla de oro**: incluir siempre una **lista de exclusiones** (no X, no Y, no Z) tan detallada como las inclusiones. Los modelos responden mejor a negativo explícito.
 
 ---
 
