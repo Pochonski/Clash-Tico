@@ -1,9 +1,20 @@
 # PHASE 01 — Core Local (Una carta funcional)
 
 ⏱️ **Tiempo estimado**: 1 semana
-🎯 **Estado**: Pendiente
+🎯 **Estado**: ✅ **Completada**
 📌 **Depende de**: Phase 0 (completada)
 ➡️ **Habilita**: Phase 02
+
+> ✅ **Completada**: commit `566737d feat(arena): Phase 1 — 2 units
+> fighting on a 18x24 arena` + `c051683 fix(arena): restore unit spawn
+> position SerializeFields (Vector2Int)`. Resultado: arena 18x24
+> con 2 unidades (Llorona + Cegua con stats reales) que pelean
+> automáticamente, HP visible en HUD, win condition al morir ambas.
+
+> 🔄 **Refactor importante**: la lógica de "spawn al click" que
+> originalmente estaba planeada para esta fase se movió a
+> **Phase 02** (PHASE-02.md) junto con la mano de cartas y el
+> sistema de elixir. Phase 01 se enfoca solo en el combat loop básico.
 
 ---
 

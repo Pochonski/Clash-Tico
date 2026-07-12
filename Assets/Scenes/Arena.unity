@@ -338,15 +338,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _widthTiles: 18
   _heightTiles: 24
-  _leftSpawnX: 3
-  _leftSpawnY: 4
-  _rightSpawnX: 14
-  _rightSpawnY: 4
-  _floorColor: {r: 0.22, g: 0.32, b: 0.18, a: 1}
-  _leftColor: {r: 0.3, g: 0.7, b: 1, a: 1}
-  _rightColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  _arenaSprite: {fileID: 21300000, guid: 432c05de58b7481887087a37a675f331, type: 3}
+  _floorFallbackColor: {r: 0.22, g: 0.32, b: 0.18, a: 1}
+  _volcanoLeftSprite: {fileID: 0}
+  _volcanoRightSprite: {fileID: 0}
+  _archerTowerLeftSprite: {fileID: 0}
+  _archerTowerRightSprite: {fileID: 0}
+  _leftPlayerLevel: 1
+  _rightPlayerLevel: 1
+  _kingHp: 4000
+  _kingDamage: 100
+  _kingCooldown: 1.5
+  _kingRange: 5
+  _princessHp: 2500
+  _princessDamage: 60
+  _princessCooldown: 1
+  _princessRange: 4
+  _kingLeftPos: {x: 8, y: 3}
+  _princessLeftTopPos: {x: 3, y: 4}
+  _princessLeftBottomPos: {x: 3, y: 19}
+  _kingRightPos: {x: 9, y: 20}
+  _princessRightTopPos: {x: 13, y: 4}
+  _princessRightBottomPos: {x: 13, y: 19}
+  _leftUnitSpawnPos: {x: 3, y: 6}
+  _rightUnitSpawnPos: {x: 14, y: 18}
   _leftCardId: la_llorona
   _rightCardId: la_cegua
+  _leftColor: {r: 0.3, g: 0.7, b: 1, a: 1}
+  _rightColor: {r: 1, g: 0.3, b: 0.3, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

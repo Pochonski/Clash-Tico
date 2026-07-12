@@ -45,12 +45,24 @@ Toda la documentación del proyecto vive en [`Assets/Docs/`](./Assets/Docs/).
 - **New Input System** (input moderno)
 - **Cinemachine** (cámara de juego)
 
+## 📊 Estado del proyecto (Julio 2026)
+
+- ✅ **Phase 0** (Setup): completa — Bootstrap, scripts, scenes, asmdef
+- ✅ **Phase 1** (Combat MVP): completa — Arena 18x24 + 2 unidades
+- ✅ **Phase-Towers** (6 torres + arena AI): completa — Volcanes,
+  Chozas, King Level 1-14 con escalado 5%, sistema de skins
+- 🔄 **Phase 2** (Mano + Spawn): documentada, implementación próxima
+- ⏳ Phase 3-9: pendientes
+
 ## ▶️ Cómo empezar (desarrollo)
 
 1. Clonar el repo
 2. Abrir Unity Hub, agregar el proyecto
-3. Abrir escena `Assets/Scenes/Bootstrap.unity`
-4. Ver [`Assets/Docs/07-PHASE-0-CHECKLIST.md`](./Assets/Docs/07-PHASE-0-CHECKLIST.md)
+3. Abrir escena `Assets/Scenes/Arena.unity`
+4. Arrastrá `CardCatalog.asset` al campo `_ Card Catalog` del GameObject
+   `Bootstrap`
+5. Apretá Play — vas a ver: arena AI, 6 torres (2 volcanes + 4
+   chozas), 2 unidades dummy (cuadrados de color) peleando
 
 ## 👤 Autor
 

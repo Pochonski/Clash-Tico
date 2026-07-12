@@ -63,20 +63,26 @@ Assets/
 
 ---
 
-### 2. Torres — sprites estáticas (4 imágenes)
+### 2. Torres — sprites estáticas (4 imágenes + 2 alts)
 
-| # | Estado | Archivo | Equipo | Tipo | Dimensiones |
-|---|---|---|---|---|---|
-| 1 | ✅ | `VolcanLeftTeam.jpg` | Left | Volcán Rey (dormido) | 512×512 |
-| 2 | ✅ | `VolcanRightTeam.jpg` | Right | Volcán Rey (dormido) | 512×512 |
-| 3 | ✅ | `ChozaLeftTeam.jpg` | Left | Princesa (indio+arco) | 512×512 |
-| 4 | ✅ | `ChozaRightTeam.jpg` | Right | Princesa (indio+arco) | 512×512 |
+| # | Estado | Archivo | Equipo | Tipo | Dimensiones | Vista |
+|---|---|---|---|---|---|---|
+| 1 | ✅ | `VolcanLeftTeam.jpg` | Left | Volcán Rey (dormido) | 512×512 | 3/4 frontal |
+| 2 | ✅ | `VolcanRightTeam.jpg` | Right | Volcán Rey (dormido) | 512×512 | 3/4 frontal |
+| 3 | ✅ | `ChozaLeftTeam.jpg` (nueva) | Left | Princesa (indio+arco) | 1024×1024 | 3/4 nueva vista |
+| 4 | ✅ | `ChozaRightTeam.jpg` (nueva) | Right | Princesa (indio+arco) | 1024×1024 | 3/4 frontal (enemigo) |
+| 4-alt | ✅ | `archer_tower_right_alt.png` | Right alt | Princesa desde atrás | 1024×1024 | Skin alternativa |
+| 3-alt | ✅ | `archer_tower_left_alt.png` | Left alt | Princesa desde atrás | 1024×1024 | Skin alternativa |
 
 **Notas**:
 - 4 prompts separados con team color específico (azul vs rojo/naranja)
 - Aura distinta por equipo (azul/cyan místico vs rojo/naranja feroz)
 - Mismo concepto (volcán / choza con indio) por lado
-- **Estas son las imágenes que se integran PRIMERO** (Fase 1-4 del plan)
+- **Lógica de vistas CR**: Left (player) vista desde atrás, Right
+  (enemy) vista desde el frente — como en Clash Royale donde el
+  jugador ve su propio bando de espaldas y al enemigo de cara
+- **Sistema de skins**: cada choza tiene `*_alt.png` como skin
+  alternativo (commits `8f4aa37` y `561dea3`)
 
 ---
 
@@ -131,12 +137,13 @@ Assets/
 
 ```
 Arena:              ██████████ 100% (1/1)
-Torres estáticas:   ██████████ 100% (4/4)
-Torres animación:   ██████████ 100% (4/4) [Fase 5 - opcional]
-Sprites unidades:   █░░░░░░░░░  8% (1/12)
+Torres estáticas:   ██████████ 100% (4/4 + 2 alts)
+Torres animación:   ██████████ 100% (4/4) [Fase 5 - opcional, no integradas]
+Sprites unidades:   █░░░░░░░░░  8% (1/12, La Llorona)
 ```
 
-**Bloqueante actual**: solo tenemos 1 de 12 sprites de unidades (La Llorona).
+**Bloqueante para Phase 2**: solo 1 de 12 sprites de unidades (La Llorona).
+Las otras 11 cartas quedan con cuadrados de color placeholder en Phase 2.
 
 ---
 

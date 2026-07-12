@@ -1,8 +1,10 @@
 # PHASE-TOWERS — Integración de Torres + Arena Visual
 
-> 🏰 **Fase nueva**: integración de las 6 torres (3 por jugador: 1
+> 🏰 **Fase**: integración de las 6 torres (3 por jugador: 1
 > Volcán Rey + 2 Chozas Princesa) y reemplazo del arena verde runtime
 > por la imagen AI.
+>
+> 🎯 **Estado**: ✅ **Completada**
 >
 > 📦 **Estado actual de assets**: ver
 > [`../ART_ASSETS_INVENTORY.md`](../ART_ASSETS_INVENTORY.md)
@@ -15,6 +17,31 @@ Reemplazar los cuadrados de color placeholder de Phase 1 con los
 sprites AI reales del arena y las 6 torres. Las torres tienen
 comportamiento defensivo (atacan unidades enemigas en rango). El
 Volcán Rey solo se activa cuando una Princesa cae (mecánica tipo CR).
+
+### ✅ Resultado final
+
+- Arena visual AI renderizado (sustituye el verde runtime)
+- 6 torres con sprites AI: 1 Volcán + 2 Chozas por lado
+- Torres atacan unidades enemigas en rango (cooldown por torre)
+- Unidades atacan la cosa más cercana (torre o unidad enemiga)
+- **King Level system**: stats escalan 5% por nivel (1-14)
+- **Activación del Volcán**: dormido al inicio, se activa cuando
+  ambas princesas del mismo lado caen
+- **Win condition**: Volcán enemigo destruido = derrota
+- **HUD expandido**: King Lvl, HP de Volcanes y Princesas (con
+  indicador 💤 si está dormido)
+- **Sistema de skins**: cada choza tiene `*_alt.png` como skin
+  alternativo (patrón `la_llorona / la_llorona_alt`)
+
+### Commits clave
+
+- `566737d` — Phase 1 base (arena con 2 unidades)
+- `be4d448` — Phase-Towers code integration (TowerFactory, TowerView,
+  KingLevel system)
+- `a3e27d4` — Sprites movidos a `Resources/` + auto-load
+- `daf1b99` — Fix dynamic floor scale
+- `8f4aa37` — Right choza swap (front view) + alt skin
+- `561dea3` — Left choza swap + alt skin
 
 ---
 
