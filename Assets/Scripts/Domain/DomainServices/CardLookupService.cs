@@ -19,6 +19,6 @@ namespace ClashTico.Domain.DomainServices
 
         public bool Exists(string cardId) => _cardRepository.TryGetById(cardId, out _);
 
-        public List<Card> GetAll() => new List<Card>();
+        public List<Card> GetAll() => _cardRepository.GetAll();
     }
 }

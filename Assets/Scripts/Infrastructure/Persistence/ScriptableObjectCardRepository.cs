@@ -1,9 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using ClashTico.Domain.Cards;
 using ClashTico.Domain.Entities;
-using ClashTico.Domain.Enums;
 using ClashTico.Domain.Repositories;
-using ClashTico.Domain.ValueObjects;
 using CardSO = ClashTico.Infrastructure.CardAssets.CardSO;
 using UnitCardSO = ClashTico.Infrastructure.CardAssets.UnitCardSO;
 using StructureCardSO = ClashTico.Infrastructure.CardAssets.StructureCardSO;
@@ -38,50 +38,32 @@ namespace ClashTico.Infrastructure.Persistence
             return false;
         }
 
-        private Card CreateDomainCard(CardSO so)
+        public List<Card> GetAll()
         {
-            if (so is UnitCardSO unit)
+            var list = new List<Card>(_allCards.Count);
+            foreach (var asset in _allCards)
             {
-                return new DomainUnitAdapter(so);
+                if (asset != null) list.Add(CreateDomainCard(asset));
             }
-            if (so is StructureCardSO structure)
-            {
-                return new DomainStructureAdapter(so);
-            }
-            if (so is SpellCardSO spell)
-            {
-                return new DomainSpellAdapter(so);
-            }
-            return new DomainGenericAdapter(so);
+            return list;
         }
 
-        private class DomainGenericAdapter : Card
+        private static Card CreateDomainCard(CardSO so)
         {
-            public DomainGenericAdapter(CardSO source)
-                : base(source.Id, source.DisplayName, source.ElixirCost, source.LoreText)
+            return so switch
             {
-                Source = source;
-            }
-            public CardSO Source { get; }
-            public override CardType Type => Source.Type;
-        }
-
-        private class DomainUnitAdapter : DomainGenericAdapter
-        {
-            public DomainUnitAdapter(CardSO source) : base(source) { }
-            public new UnitCardSO Source => base.Source as UnitCardSO;
-        }
-
-        private class DomainStructureAdapter : DomainGenericAdapter
-        {
-            public DomainStructureAdapter(CardSO source) : base(source) { }
-            public new StructureCardSO Source => base.Source as StructureCardSO;
-        }
-
-        private class DomainSpellAdapter : DomainGenericAdapter
-        {
-            public DomainSpellAdapter(CardSO source) : base(source) { }
-            public new SpellCardSO Source => base.Source as SpellCardSO;
+                UnitCardSO unit => new UnitCardDefinition(
+                    unit.Id, unit.DisplayName, unit.ElixirCost, unit.LoreText,
+                    unit.MaxHp, unit.GetDamage(), unit.MovementSpeed, unit.AttackSpeed, unit.AttackRange),
+                StructureCardSO structure => new StructureCardDefinition(
+                    structure.Id, structure.DisplayName, structure.ElixirCost, structure.LoreText,
+                    structure.MaxHp, structure.SpawnInterval, structure.MaxSpawnedUnits),
+                SpellCardSO spell => new SpellCardDefinition(
+                    spell.Id, spell.DisplayName, spell.ElixirCost, spell.LoreText,
+                    spell.Radius, spell.Duration, spell.DamagePerSecond, spell.Instant),
+                _ => throw new InvalidOperationException(
+                    $"Unknown CardSO type '{so.GetType().Name}' for id '{so.Id}'")
+            };
         }
     }
 }

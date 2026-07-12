@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef214fda9405ea168aadb989ef80964b, type: 3}
+  m_Name: CardCatalog
+  m_EditorClassIdentifier: ClashTico.Infrastructure::ClashTico.Infrastructure.Persistence.ScriptableObjectCardRepository
+  _allCards:
+  - {fileID: 11400000, guid: 0c2e1d09b65336acf826be039c700a93, type: 2}
+  - {fileID: 11400000, guid: ce1a1455e937aa29da4b09c047686042, type: 2}
+  - {fileID: 11400000, guid: 88c9757a746a0ca5c918081a6ac3e56d, type: 2}
+  - {fileID: 11400000, guid: 97db88dbb77c6968c97d35cd6c6ce886, type: 2}
+  - {fileID: 11400000, guid: dc78c16e2bfdf34d4b6800f014664b38, type: 2}
+  - {fileID: 11400000, guid: b5c6ddfe381276413b88f133d1aa9477, type: 2}
+  - {fileID: 11400000, guid: f350500d64a876530a5f4ff90705fcba, type: 2}
+  - {fileID: 11400000, guid: 230166b08a34e1131ade2e6b17b188d1, type: 2}
+  - {fileID: 11400000, guid: 8de1b4a75ee45bb67bf62e1a38c0ec7e, type: 2}
+  - {fileID: 11400000, guid: f726761feab84f651884cd3a45e7ddcd, type: 2}
+  - {fileID: 11400000, guid: fd2f69a8931a8c8b685c505d2da16d29, type: 2}
+  - {fileID: 11400000, guid: 146201bec464bfe1885b2ff82e1b8e7e, type: 2}

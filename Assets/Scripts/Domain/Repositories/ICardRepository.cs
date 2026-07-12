@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using ClashTico.Domain.Entities;
 
 namespace ClashTico.Domain.Repositories
@@ -7,5 +7,6 @@ namespace ClashTico.Domain.Repositories
     {
         Card GetById(string id);
         bool TryGetById(string id, out Card card);
+        List<Card> GetAll();
     }
 }

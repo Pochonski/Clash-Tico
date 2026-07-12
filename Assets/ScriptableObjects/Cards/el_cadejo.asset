@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb9f2a6bbfc688a9ca10605ae0dee805, type: 3}
+  m_Name: el_cadejo
+  m_EditorClassIdentifier: ClashTico.Infrastructure::ClashTico.Infrastructure.CardAssets.UnitCardSO
+  _id: el_cadejo
+  _displayName: El Cadejo
+  _elixirCost: 5
+  _loreText: "Tanque. Aura de protecci\xF3n 2 tiles (+15% HP a aliados)."
+  _artwork: {fileID: 0}
+  _prefab: {fileID: 0}
+  _maxHp: 1500
+  _damage: 90
+  _damageType: 0
+  _movementSpeed: 2
+  _attackSpeed: 1.2
+  _attackRange: 1
+  _spawnTime: 0.5
+  _maxLiveUnits: 1
