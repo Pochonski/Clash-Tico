@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using ClashTico.Domain.ValueObjects;
 
 namespace ClashTico.Presentation.Cards
@@ -63,7 +64,7 @@ namespace ClashTico.Presentation.Cards
             TilePosition tile = GetTileFromMouse();
             _placementPreview.SetValid(IsValidTile(tile));
 
-            if (Input.GetMouseButtonDown(0))
+            if (IsLeftClickThisFrame())
             {
                 if (IsValidTile(tile))
                 {
@@ -76,19 +77,29 @@ namespace ClashTico.Presentation.Cards
 
         private void HandleCancelInput()
         {
-            if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
+            if (IsRightClickThisFrame() || IsEscapePressedThisFrame())
             {
                 CancelPlacement();
             }
         }
 
+        private static bool IsLeftClickThisFrame() =>
+            Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+        private static bool IsRightClickThisFrame() =>
+            Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
+
+        private static bool IsEscapePressedThisFrame() =>
+            Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+
         private Vector3 GetMouseWorldPosition()
         {
             if (_arenaCamera == null) _arenaCamera = Camera.main;
-            Vector3 mouse = Input.mousePosition;
-            mouse.z = -(_arenaCamera != null ? _arenaCamera.transform.position.z : 10f);
+            if (Mouse.current == null) return Vector3.zero;
+            Vector2 mouse = Mouse.current.position.ReadValue();
+            float z = -(_arenaCamera != null ? _arenaCamera.transform.position.z : 10f);
             return _arenaCamera != null
-                ? _arenaCamera.ScreenToWorldPoint(mouse)
+                ? _arenaCamera.ScreenToWorldPoint(new Vector3(mouse.x, mouse.y, z))
                 : new Vector3(mouse.x, mouse.y, 0f);
         }
 
