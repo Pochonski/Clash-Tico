@@ -11,23 +11,56 @@ namespace ClashTico.Editor
     {
         private static readonly List<CardSeed> CardSeeds = new List<CardSeed>
         {
-            new CardSeed("la_llorona", "La Llorona", 4, "Espíritu femenino que camina por riberas llorando.", true, 900, 60, "Physical", 1.5f, 1.0f, 1),
-            new CardSeed("la_cegua", "La Cegua", 3, "Mujer hermosa de día, bestia equina de noche.", true, 600, 90, "Physical", 2.5f, 0.8f, 1),
-            new CardSeed("el_cadejo", "El Cadejo", 5, "Perro fantasmal protector del caminante.", true, 1400, 90, "Physical", 2.0f, 1.2f, 1),
-            new CardSeed("el_pisiuicas", "El Pisiuicas (Diablo)", 6, "El diablo tico que pacta y cumple a medias.", true, 1200, 150, "Magical", 2.0f, 1.0f, 1),
-            new CardSeed("el_duende", "El Duende", 2, "Pequeño ser travieso que suelta duendecitos.", true, 250, 25, "Physical", 2.5f, 0.6f, 1),
-            new CardSeed("la_mona", "La Mona", 3, "Mono grande aterrador con brazos largos que salta entre carriles.", true, 1100, 110, "Physical", 2.2f, 1.0f, 1),
-            new CardSeed("la_muerte", "La Muerte", 5, "La Parca. Invoca guadaña y resucita una vez.", true, 1000, 130, "Magical", 1.5f, 1.5f, 1),
-            new CardSeed("la_tulevieja", "La Tulevieja", 4, "Anciana que protege ríos y lanza raíces enraizantes.", true, 500, 40, "Magical", 1.5f, 1.0f, 2),
-            new CardSeed("el_jinete", "El Jinete Sin Cabeza", 5, "Jinete montado en caballo oscuro con linterna de calabaza.", true, 1100, 120, "Physical", 3.0f, 1.0f, 1),
-            new CardSeed("el_malacrianza", "El Malacrianza", 6, "Toro bravo negro e indómito que carga sin control.", true, 1600, 180, "Physical", 3.0f, 1.1f, 1),
-            new CardSeed("la_bruja", "La Bruja", 4, "Bruja flotante con cohetes mágicos y conjuros AoE.", true, 450, 70, "Magical", 2.0f, 1.0f, 5),
+            // Tanke: HP alto, daño bajo-medio, cuerpo a cuerpo
+            new CardSeed("la_llorona", "La Llorona", 4,
+                "Tanque. Aura de ralentización 3 tiles (-25%) + charco al morir.",
+                true, 1400, 80, "Physical", 1.5f, 1.5f, 1),
+            // Asesino: poca HP, muchísimo daño, muy rápido
+            new CardSeed("la_cegua", "La Cegua", 3,
+                "Asesino. Spawnea humana invisible (2x vel); transforma a monstruosa al contacto.",
+                true, 600, 200, "Physical", 3.0f, 0.8f, 1),
+            // Tanque: muy alto HP, daño medio
+            new CardSeed("el_cadejo", "El Cadejo", 5,
+                "Tanque. Aura de protección 2 tiles (+15% HP a aliados).",
+                true, 1500, 90, "Physical", 2.0f, 1.2f, 1),
+            // Luchador (Win Condition): HP alto, mucho daño, costo alto
+            new CardSeed("el_pisiuicas", "El Pisiuicas (Diablo)", 6,
+                "Luchador. Pacto de curación cada 3 golpes (+10% HP).",
+                true, 1200, 160, "Magical", 2.0f, 1.0f, 1),
+            // Invocador: HP muy bajo, spawnea unidades
+            new CardSeed("el_duende", "El Duende", 2,
+                "Invocador. Suelta 1 duendecito cada 4s (max 3 vivos).",
+                true, 300, 30, "Physical", 2.5f, 0.6f, 1),
+            // Luchador: HP alto, mucho daño
+            new CardSeed("la_mona", "La Mona", 3,
+                "Luchador. Rugido AoE 2.5 tiles cada 8s (empujón + aturdimiento).",
+                true, 1100, 130, "Physical", 2.2f, 1.0f, 1),
+            // Tanque (mágico): HP alto-medio, resurrección
+            new CardSeed("la_muerte", "La Muerte", 5,
+                "Tanque. Resucita 1 vez con 40% HP + furia 5s.",
+                true, 1200, 140, "Magical", 1.5f, 1.5f, 1),
+            // Soporte: HP bajo, control
+            new CardSeed("la_tulevieja", "La Tulevieja", 4,
+                "Soporte. Raíces enraizantes cada 7s (2.5s al enemigo más cercano).",
+                true, 700, 50, "Magical", 1.5f, 1.0f, 2),
+            // Tanque montado: HP alto, daño alto, rápido
+            new CardSeed("el_jinete", "El Jinete Sin Cabeza", 5,
+                "Tanque montado. Carga de 3 tiles al spawnear + cada 10s.",
+                true, 1100, 130, "Physical", 3.0f, 1.0f, 1),
+            // Luchador (Win Condition): HP muy alto, mucho daño, costo alto
+            new CardSeed("el_malacrianza", "El Malacrianza", 6,
+                "Luchador win condition. Carga inicial + Pisotón AoE cada 12s.",
+                true, 1600, 170, "Physical", 3.0f, 1.1f, 1),
+            // Mago: HP bajo-medio, ranged
+            new CardSeed("la_bruja", "La Bruja", 4,
+                "Mago. Cohete ranged + Conjuro AoE 2x2 cada 10s.",
+                true, 650, 90, "Magical", 2.0f, 1.0f, 5),
         };
 
         private static readonly CardSeed CarretaSeed = new CardSeed(
             "la_carreta", "La Carreta sin Bueyes", 4,
-            "Estructura estática que invoca bueyes fantasma invisibles.",
-            false, 800, 0, "Physical", 0, 0, 0);
+            "Estructura. Spawnea 2 bueyes fantasma cada 6s (max 6, invisibles hasta atacar).",
+            false, 900, 0, "Physical", 0, 0, 0);
 
         [MenuItem("Clash Tico/Card Creator")]
         public static void ShowWindow()

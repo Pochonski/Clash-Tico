@@ -24,42 +24,62 @@ probar localmente cualquier combinación. El mazo inicial tiene las
 
 - [ ] **AC1**: Las 12 cartas existen en `Assets/ScriptableObjects/Cards/`
 - [ ] **AC2**: Cada carta tiene un `UnitCardSO` o `StructureCardSO`
-  con stats placeholder
+  con stats placeholder alineados con su clase (ver
+  [`08-CLASSES.md`](../08-CLASSES.md))
 - [ ] **AC3**: Cada carta tiene un prefab asociado
 - [ ] **AC4**: Las 12 cartas son invocables desde el mazo
+- [ ] **AC4bis**: Cada carta tiene **1 habilidad principal + máximo
+  1 pasiva simple**. Sin mecánicas compuestas (no más de 2 efectos
+  por carta). Regla de diseño fija para evitar complejidad innecesaria.
 
-### Mecánicas especiales funcionales
+### Mecánicas funcionales (1 por carta, simple y testeable)
 
-- [ ] **AC5**: **La Llorona** aplica aura slowdown a enemigos cercanos
-- [ ] **AC6**: **La Cegua** spawnea en forma humana, transforma a
-  monstruosa al contacto y aplica miedo en área
-- [ ] **AC7**: **El Cadejo** genera aura de protección a aliados
-- [ ] **AC8**: **El Pisiuicas** se cura con Pactos cada 3 golpes y
-  lanza llamarada cada 8s
-- [ ] **AC9**: **El Duende** genera duendecitos cada 4s, máximo 3
-- [ ] **AC10**: **La Mona** salta entre carriles cada 6s y ruge con
-  AoE cada 8s
-- [ ] **AC11**: **La Muerte** resucita una vez con 40% HP y aplica
-  marcas de daño a enemigos golpeados
-- [ ] **AC12**: **La Carreta** spawnea 2 bueyes fantasma cada 6s,
-  bueyes invisibles hasta atacar, van a torre más cercana
-- [ ] **AC13**: **La Tulevieja** enraíza enemigos con raíces cada 7s
-  y crea Maldición del Río cada 12s
-- [ ] **AC14**: **El Jinete** ejecuta carga inicial de 3 tiles al
-  spawnear y muestra luz de calabaza cada 14s
-- [ ] **AC15**: **El Malacrianza** ejecuta carga inicial malcriada,
-  Pisotón AoE cada 12s, furia bajo 30% HP
-- [ ] **AC16**: **La Bruja** flota a 1 tile, lanza cohetes ranged y
-  tiene Conjuro AoE cada 10s + resistencia mágica
+- [ ] **AC5**: **La Llorona** (Tanque) tiene aura de ralentización 3
+  tiles (-25%) + charco de lágrimas al morir (2s, -20%)
+- [ ] **AC6**: **La Cegua** (Asesino) spawnea humana invisible (no aggroe,
+  2x vel) y transforma a monstruosa al primer contacto
+- [ ] **AC7**: **El Cadejo** (Tanque) tiene aura de protección 2
+  tiles (+15% HP a aliados)
+- [ ] **AC8**: **El Pisiuicas** (Luchador Win) hace Pacto de curación
+  cada 3 golpes (+10% HP, animado con sello de fuego)
+- [ ] **AC9**: **El Duende** (Invocador) suelta 1 duendecito cada 4s
+  (max 3 vivos)
+- [ ] **AC10**: **La Mona** (Luchador) tiene Rugido AoE 2.5 tiles cada
+  8s (empujón + aturdimiento 1.5s)
+- [ ] **AC11**: **La Muerte** (Tanque) resucita una vez con 40% HP +
+  furia 5s (+30% vel. atk, +20% daño)
+- [ ] **AC12**: **La Carreta** (Estructura) spawnea 2 bueyes fantasma
+  cada 6s (max 6, invisibles hasta atacar, van a torre más cercana)
+- [ ] **AC13**: **La Tulevieja** (Soporte) lanza raíces enraizantes
+  cada 7s (2.5s al enemigo más cercano)
+- [ ] **AC14**: **El Jinete** (Tanque) ejecuta carga inicial 3 tiles
+  al spawnear, repetible cada 10s
+- [ ] **AC15**: **El Malacrianza** (Luchador Win) hace carga inicial
+  + Pisotón AoE 1.5 tiles cada 12s
+- [ ] **AC16**: **La Bruja** (Mago) lanza cohete ranged + Conjuro AoE
+  2x2 cada 10s
+
+### Visuales
+
+- [ ] **AC17**: Cada mecánica tiene un **visual único y reconocible**
+  (aura azul, raíces, onda de choque, etc.). Ver tabla de visuales
+  en [`02-CARDS-CATALOG.md`](../02-CARDS-CATALOG.md)
+- [ ] **AC18**: Los visuales son legibles con 20+ unidades en pantalla
+- [ ] **AC19**: Ninguna mecánica depende solo de números — siempre
+  hay un efecto visual que comunique qué está pasando
 
 ### Estructurales
 
-- [ ] **AC17**: Mock de ambos lados en pantalla (1P izquierda, 2P
+- [ ] **AC20**: Mock de ambos lados en pantalla (1P izquierda, 2P
   derecha con IA simple para testear)
-- [ ] **AC18**: Ajustes iniciales de stats (HP, daño, costo)
-- [ ] **AC19**: Cada mecánica especial tiene al menos 1 test unitario
-- [ ] **AC20**: Validación de 30 min de gameplay con todas las cartas
+- [ ] **AC21**: Ajustes iniciales de stats (HP, daño, costo) según
+  la tabla de clases
+- [ ] **AC22**: Cada mecánica principal tiene al menos 1 test
+  unitario
+- [ ] **AC23**: Validación de 30 min de gameplay con todas las cartas
   invocadas sin crashes
+- [ ] **AC24**: Cada carta respeta el rango típico de stats de su
+  clase (Tanque 1200-1600 HP, Asesino 400-700 HP, etc.)
 
 ---
 

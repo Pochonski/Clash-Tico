@@ -9,11 +9,16 @@
 
 ## 🎯 Goal
 
-Lograr que **La Llorona** (la carta más completa de las 12) pueda ser
-invocada por el jugador, se mueva automáticamente hacia el enemigo y
-ataque tanto tropas como torres. Después de esta fase, el ciclo más
-básico del juego está validado: **carta → invocación → combate →
-resultado**.
+Lograr que **La Llorona** (Tanque, la carta seleccionada para esta
+fase) pueda ser invocada, se mueva automáticamente, ataque, **aplique
+su aura de ralentización** y deje un **charco al morir**. El primer
+visual único del juego también queda validado en esta fase: la
+**niebla azul** alrededor de La Llorona.
+
+Después de esta fase, el ciclo más básico del juego está validado:
+**carta → invocación → combate → resultado**, y se demuestra que el
+principio "1 habilidad + 1 visual" de las 12 cartas simplificadas
+funciona en práctica.
 
 ---
 
@@ -48,6 +53,10 @@ Cada AC es **binario** (cumple/no cumple):
   Domain/Application, NO en MonoBehaviour
 - [ ] **AC15**: Existe al menos un test unitario que valida
   `Llorona` buscando torre enemiga como target prioritario
+- [ ] **AC16**: La Llorona aplica aura de ralentización 3 tiles
+  (-25% velocidad a enemigos; visual: niebla azul)
+- [ ] **AC17**: Al morir La Llorona, deja charco de lágrimas 2
+  segundos que ralentiza 20% a quien lo pise
 
 ---
 
@@ -71,7 +80,9 @@ Cada AC es **binario** (cumple/no cumple):
 - ❌ Sprites finales / arte generado con IA (placeholders simples)
 - ❌ Sonido
 - ❌ Animaciones complejas (sprite estático basta)
-- ❌ Mecánica especial de Llorona (aura slowdown, charco al morir)
+- ❌ Mecánica especial de Llorona **compleja** (ahora aura + charco
+  son parte **dentro** de Phase 1, son las 2 mecánicas mínimas de
+  La Llorona)
 - ❌ UI de menú principal, navbar, Configuración
 - ❌ Cámara Cinemachine con seguimiento (cámara estática)
 

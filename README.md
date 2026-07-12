@@ -32,6 +32,7 @@ Toda la documentación del proyecto vive en [`Assets/Docs/`](./Assets/Docs/).
 | 5 | [05-ROADMAP](./Assets/Docs/05-ROADMAP.md) | Fases del proyecto |
 | 6 | [06-WORKFLOW](./Assets/Docs/06-WORKFLOW.md) | Git, commits, despliegue |
 | 7 | [07-PHASE-0-CHECKLIST](./Assets/Docs/07-PHASE-0-CHECKLIST.md) | Tareas inmediatas |
+| 8 | [08-CLASSES](./Assets/Docs/08-CLASSES.md) | Sistema de 7 clases (Tanque, Luchador, etc.) |
 
 ## 🛠️ Stack técnico
 

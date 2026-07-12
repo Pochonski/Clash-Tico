@@ -43,7 +43,7 @@ Cada AC es binario (cumple / no cumple):
 - [ ] **AC12**: Input Actions (Click, Drag, PanCamera, ZoomCamera)
   configuradas en `InputSystem_Actions.inputactions`
 - [ ] **AC13**: Documentos `Docs/*.md` existen (los 8 previos + los 10
-  PHASE-XX.md adicionales)
+  PHASE-XX.md adicionales + `08-CLASSES.md`)
 - [ ] **AC14**: Proyecto compila sin warnings ni errores
 - [ ] **AC15**: Tests placeholder (Domain.Tests, Application.Tests)
   corren aunque sean vacíos (test trivial `True == True`)
