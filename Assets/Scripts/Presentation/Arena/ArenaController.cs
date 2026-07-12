@@ -101,7 +101,30 @@ namespace ClashTico.Presentation.Arena
                 enabled = false;
                 return;
             }
+            LoadSpritesFromResources();
             BuildArena();
+        }
+
+        private void LoadSpritesFromResources()
+        {
+            if (_arenaSprite == null)
+                _arenaSprite = Resources.Load<Sprite>("Sprites/Environment/arena");
+            if (_volcanoLeftSprite == null)
+                _volcanoLeftSprite = Resources.Load<Sprite>("Sprites/Towers/volcano_left");
+            if (_volcanoRightSprite == null)
+                _volcanoRightSprite = Resources.Load<Sprite>("Sprites/Towers/volcano_right");
+            if (_archerTowerLeftSprite == null)
+                _archerTowerLeftSprite = Resources.Load<Sprite>("Sprites/Towers/archer_tower_left");
+            if (_archerTowerRightSprite == null)
+                _archerTowerRightSprite = Resources.Load<Sprite>("Sprites/Towers/archer_tower_right");
+
+            int loaded = 0;
+            if (_arenaSprite != null) loaded++;
+            if (_volcanoLeftSprite != null) loaded++;
+            if (_volcanoRightSprite != null) loaded++;
+            if (_archerTowerLeftSprite != null) loaded++;
+            if (_archerTowerRightSprite != null) loaded++;
+            Debug.Log($"[Arena] Loaded {loaded}/5 sprites from Resources (rest will use runtime fallback)");
         }
 
         private void BuildArena()
