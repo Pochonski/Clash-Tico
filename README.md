@@ -35,6 +35,7 @@ Toda la documentación del proyecto vive en [`Assets/Docs/`](./Assets/Docs/).
 | 8 | [08-CLASSES](./Assets/Docs/08-CLASSES.md) | Sistema de 7 clases (Tanque, Luchador, etc.) |
 | 9 | [ART_BIBLE](./Assets/Docs/ART_BIBLE.md) | Guía visual (silueta, paleta, prompt IA) — **clave para Fase 7** |
 | 10 | [VIDEO_PROMPTS](./Assets/Docs/VIDEO_PROMPTS.md) | 5 prompts de animación para Luma/Runway (preview) |
+| 11 | [ART_ASSETS_INVENTORY](./Assets/Docs/ART_ASSETS_INVENTORY.md) | Inventario de imágenes AI generadas (arena, torres, unidades) — estado de integración |
 
 ## 🛠️ Stack técnico
 

@@ -5,6 +5,9 @@
 📌 **Depende de**: Phase 02
 ➡️ **Habilita**: Phase 04
 
+> 📦 **Inventario visual**: ver [`../ART_ASSETS_INVENTORY.md`](../ART_ASSETS_INVENTORY.md)
+> para saber qué sprites de cartas ya están generados.
+
 ---
 
 ## 🎯 Goal
@@ -61,6 +64,8 @@ probar localmente cualquier combinación. El mazo inicial tiene las
 
 ### Visuales
 
+- [ ] **AC17a**: Arena visual integrado (imagen AI en lugar de sprite verde runtime) ✅ imagen lista en `/home/pocho/Downloads/arena/Arena.jpg`
+- [ ] **AC17b**: 6 torres con sprites reales integrados (3 por lado: 1 volcán + 2 chozas) ✅ 4 imágenes listas en `/home/pocho/Downloads/arena/`
 - [ ] **AC17**: Cada mecánica tiene un **visual único y reconocible**
   (aura azul, raíces, onda de choque, etc.). Ver tabla de visuales
   en [`02-CARDS-CATALOG.md`](../02-CARDS-CATALOG.md)
