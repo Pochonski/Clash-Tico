@@ -64,11 +64,11 @@ namespace ClashTico.Presentation.Arena
             foreach (var cardId in _deckCardIds)
             {
                 if (_cardData.ContainsKey(cardId)) continue;
-                CardSO card = null;
+                Card card = null;
                 if (cardRepo != null) cardRepo.TryGetById(cardId, out card);
                 _cardData[cardId] = new CardDisplayData
                 {
-                    Artwork = card != null && card.Artwork != null ? card.Artwork : null,
+                    Artwork = null,
                     ElixirCost = card != null ? card.ElixirCost : 0,
                     DisplayName = card != null ? card.DisplayName : cardId
                 };
