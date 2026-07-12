@@ -34,6 +34,7 @@ Toda la documentación del proyecto vive en [`Assets/Docs/`](./Assets/Docs/).
 | 7 | [07-PHASE-0-CHECKLIST](./Assets/Docs/07-PHASE-0-CHECKLIST.md) | Tareas inmediatas |
 | 8 | [08-CLASSES](./Assets/Docs/08-CLASSES.md) | Sistema de 7 clases (Tanque, Luchador, etc.) |
 | 9 | [ART_BIBLE](./Assets/Docs/ART_BIBLE.md) | Guía visual (silueta, paleta, prompt IA) — **clave para Fase 7** |
+| 10 | [VIDEO_PROMPTS](./Assets/Docs/VIDEO_PROMPTS.md) | 5 prompts de animación para Luma/Runway (preview) |
 
 ## 🛠️ Stack técnico
 
