@@ -156,6 +156,38 @@ Reglas generales al construir cualquier prompt de animación:
     cámara (no "across the frame"). Decí **"we see her FACE, her
     FRONT, her open palms toward us"** múltiples veces. Negá
     explícitamente: "NEVER her back, NEVER from behind, NEVER 3/4"
+11. **🚨 CRÍTICO: usá "3/4 HIGH-ANGLE" en lugar de "top-down"** —
+    ver Lesson #6 abajo. AI video interpreta "top-down" como vista
+    100% cenital (no se ven caras) o como vista frontal dependiendo
+    del contexto. 3/4 high-angle garantiza la perspectiva Clash
+    Royale correcta.
+
+### Error 6 — "Top-down interpreted as front view (or pure top-down without face)"
+
+**Síntoma**: la IA genera la cámara en vista FRONTAL (a nivel del
+personaje, mirando su cara) o vista 100% cenital pura (sin cara,
+solo techo de la cabeza). No es la vista de juego.
+
+**Causa raíz**: "top-down" en AI video es ambiguo. El modelo no sabe
+si querés:
+- **Vista cenital pura** (directamente arriba, 90°, no se ve cara)
+- **Vista 3/4 high-angle** (arriba pero inclinada, se ve cara + cuerpo)
+- **Vista frontal** (nivel del personaje)
+
+Clash Royale usa vista 3/4 high-angle. La palabra "top-down"
+genera cualquiera de las tres.
+
+**Fix**: especificar **"3/4 HIGH-ANGLE view (camera positioned HIGH
+ABOVE the character and slightly tilted forward to show her FRONT — 
+like a Clash Royale character sprite which shows character from 
+above-but-not-directly-above)"**.
+
+**Reglas para 3/4 high-angle**:
+- Cámara "high above" + "slightly tilted forward"
+- Referencia a "Clash Royale" ancla el modelo al ángulo correcto
+- Decir "above-but-not-directly-above" para reforzar
+- Nunca "directly above", "straight down", "bird's eye" (estos dan la
+  vista cenital pura donde no se ve nada del character)
 
 ### ⚠️ Reglas críticas para AI video
 
@@ -181,23 +213,32 @@ flotando** (no desde el suelo).
 A single female ghost spirit character who is ALREADY floating 
 slightly above the ground at the start of the video (she does NOT 
 start standing on the ground — she starts in the air), viewed from 
-directly above (top-down camera, fixed camera that does NOT move). 
-She is wearing a tattered ghostly white dress with ragged hem, long 
-flowing black hair with blue-tinted tips, pale white-cyan skin, 
-hands relaxed at her sides. A glowing cyan/blue mist aura swirls 
-gently and continuously around her feet (always present, NOT 
-expanding outward — she is idle). Her hair and dress drift gently 
-as if underwater. Subtle floating motion continues throughout: she 
-oscillates gently in place — moving up a few pixels then down a few 
-pixels in a slow continuous loop, ALWAYS in the air, NEVER touching 
-the ground. The cyan/blue mist at her feet breathes brighter then 
-dimmer in sync with her floating motion but does NOT expand or 
-contract horizontally. Camera is locked in top-down view. Style: 
-hand-painted game art, painted digital, limited palette (white 
-dress, black hair, cyan/blue mist), bold black outline preserved. 
-Maintain the artwork style without dramatic changes to the 
-character. There is NO ground plane visible underneath her — she is 
-in the air, surrounded only by her mist aura.
+a 3/4 HIGH-ANGLE view (camera positioned HIGH ABOVE the character 
+and slightly tilted forward to show her FRONT — like a Clash Royale 
+character sprite which shows character from above-but-not-directly- 
+above). FIXED camera that does NOT move, does NOT rotate, does NOT 
+zoom, does NOT pan. We see her FACE looking slightly toward us from 
+this high 3/4 angle, her chest visible, her hands visible, her 
+expression (sad, dignified, ethereal) visible. She is wearing a 
+tattered ghostly white dress with ragged hem, long flowing black 
+hair with blue-tinted tips, pale white-cyan skin, hands relaxed at 
+her sides. A glowing cyan/blue mist aura swirls gently and 
+continuously around her feet (always present, NOT expanding outward 
+— she is idle). Her hair and dress drift gently as if underwater. 
+Subtle floating motion continues throughout: she oscillates gently 
+in place — moving up a few pixels then down a few pixels in a slow 
+continuous loop, ALWAYS in the air, NEVER touching the ground. The 
+cyan/blue mist at her feet breathes brighter then dimmer in sync 
+with her floating motion. The character is the ONLY thing in the 
+frame — she is isolated on a SOLID COLOR PASTEL BLUE BACKGROUND 
+(specifically pastel blue, no objects, no gradients, completely 
+flat and uniform color throughout the entire video, like a chroma 
+key backdrop). She is completely alone in the frame — nothing else 
+exists. Style: hand-painted game art, painted digital, limited 
+palette (white dress, black hair, cyan/blue mist), bold black outline 
+preserved. Maintain the artwork style without dramatic changes to 
+the character. There is NO ground plane visible underneath her — she 
+is in the air, surrounded only by her mist aura.
 ```
 
 ### 🎬 Prompt 2 — WALK (walking toward camera, front-facing)
@@ -218,38 +259,39 @@ in the air, surrounded only by her mist aura.
    NUNCA su espalda.
 
 ```
-A single female ghost spirit character who is walking TOWARD THE 
-VIEWER throughout the entire video (she continuously moves from 
-the upper portion of the frame toward the lower portion, getting 
-closer to the camera position which is OVER her in top-down view), 
-viewed from DIRECTLY ABOVE in a TOP-DOWN / BIRD'S EYE camera view 
-(camera pointing straight down at her). FIXED camera that does NOT 
-move. The character is FACING THE CAMERA the entire time — we see 
-her FACE looking up at us, her FRONT (chest, hands open palms 
-forward toward us), her eyes visible, her expression visible. 
-NEVER her back. NEVER from behind. NEVER from profile / side view. 
-NEVER 3/4 angle. STRICTLY front view from above, like a Clash Royale 
-character sprite. She is wearing a tattered ghostly white dress 
-with ragged hem, long flowing black hair with blue-tinted tips, 
-pale white-cyan skin, hands with palms open and slightly forward 
-(reaching toward camera/upward), arms swinging slightly with each 
-step in a walking rhythm. Her legs visibly alternate forward and 
-back as she walks toward us (visible from above as alternating 
-left/right leg positions, not side-view stride). Her hair and 
-dress flow gently DOWNWARD (toward camera, away from upper portion, 
-showing motion trail of someone coming toward us). The cyan/blue 
-mist at her feet gets slightly denser as she gets closer. Throughout 
-the entire 4 seconds the walking motion is steady and continuous — 
-she is clearly walking TOWARD US, NOT standing still, NOT just 
-bobbing. The character is the ONLY thing in the frame, isolated, 
-surrounded only by a uniform plain solid color (the same color 
-throughout, no movement, no scenery shifting). There is NO scenery, 
-NO environment, NO ground plane visible underneath her, NO sky, NO 
-floor, NO walls, NO horizon, NO objects, NO foliage, NO atmosphere, 
-NO scenery at all. Style: hand-painted game art, painted digital, 
-limited palette (white dress, black hair, cyan/blue mist), bold 
-black outline preserved. Camera is locked in top-down view, never 
-moves, never zooms, never rotates, never pans.
+A single female ghost spirit character who is walking toward the 
+camera throughout the entire video (she continuously moves toward 
+the viewer, getting closer as the animation progresses). The camera 
+is at a 3/4 HIGH-ANGLE view (camera positioned HIGH ABOVE the character 
+and slightly tilted forward to show her FRONT — a "bird's eye 
+perspective" but tilted enough to see her face and chest, like Clash 
+Royale character sprites which show character from above-but-not- 
+directly-above). The camera is FIXED — does NOT move, does NOT 
+rotate, does NOT zoom, does NOT pan at all. Camera is high but not 
+level with the character, NOT side-on, NOT from her height — clearly 
+above her, looking slightly down at an angle. The character FACES 
+the camera the entire time — we see her FACE clearly, her chest, her 
+hands with palms open forward reaching toward us, her eyes visible, 
+her expression clearly visible (sad, dignified). NEVER her back. 
+NEVER from behind. NEVER from profile / side view. NEVER strictly 
+side-on. She is wearing a tattered ghostly white dress with ragged 
+hem, long flowing black hair with blue-tinted tips, pale white-cyan 
+skin. Her legs visibly alternate forward and back as she walks 
+toward us (a natural walking motion visible from the 3/4 angle, 
+showing stride from slightly above). Her hair and dress flow gently 
+backward (away from direction of motion, showing motion trail). The 
+cyan/blue mist at her feet kicks up slightly behind her feet with 
+each step, pulsing stronger with motion. Throughout the entire 4 
+seconds the walking motion is steady and continuous — she is clearly 
+walking TOWARD US, NOT standing still, NOT just bobbing. The character 
+is the ONLY thing in the frame — she is isolated on a SOLID COLOR 
+PASTEL BLUE BACKGROUND (specifically pastel blue, no objects on it, 
+no gradients, completely flat and uniform color throughout the 
+entire video, like a chroma key backdrop). She is completely alone 
+in the frame — nothing else exists. Style: hand-painted game art, 
+painted digital, limited palette (white dress, black hair, 
+cyan/blue mist), bold black outline preserved. Camera is locked at 
+a 3/4 high-angle above her, never changes angle, never zooms.
 ```
 
 ### 🎬 Prompt 3 — ATTACK (aura expanding outward)
@@ -259,24 +301,29 @@ moves, never zooms, never rotates, never pans.
 ```
 A single female ghost spirit character who is ALREADY casting an 
 ability (she starts in the casting pose, NOT standing idle, NOT 
-floating idle), viewed from directly above (top-down camera, fixed 
-camera that does NOT move). She is wearing a tattered ghostly white 
-dress with ragged hem, long flowing black hair with blue-tinted tips, 
-pale white-cyan skin. She has both arms outstretched HORIZONTALLY 
-to both sides at shoulder height (T-pose variation, this is her 
-casting pose throughout). An EXPANDING CIRCULAR cyan/blue mist aura 
-radiates outward away from her hands and feet in all directions, 
-then contracts back, then expands again — pulsing breath of energy. 
-The expanding aura visibly fills more of the frame with each pulse. 
-Her hair and dress flow outward away from her body during the 
-expansion, then settle during contraction. Her eyes are OPEN looking 
-directly at the camera (which is above her). The animation shows 
-2 clear pulses of the expanding aura. Style: hand-painted game art, 
-painted digital, limited palette, bold black outline preserved. The 
-character is the ONLY thing in the frame — isolated, surrounded 
-only by a uniform plain solid color. There is NO scenery, NO 
-environment, NO objects, NO ground plane visible. Camera is locked 
-in top-down view, never moves, never zooms.
+floating idle), viewed from a 3/4 HIGH-ANGLE view (camera positioned 
+HIGH ABOVE the character and slightly tilted forward to show her 
+FRONT — like a Clash Royale character sprite which shows character 
+from above-but-not-directly-above). FIXED camera that does NOT move. 
+We see her FACE from this high 3/4 angle, her chest visible, her 
+arms outstretched (the casting pose), her expression focused. She 
+is wearing a tattered ghostly white dress with ragged hem, long 
+flowing black hair with blue-tinted tips, pale white-cyan skin. She 
+has both arms outstretched HORIZONTALLY to both sides at shoulder 
+height (T-pose variation, this is her casting pose throughout). An 
+EXPANDING CIRCULAR cyan/blue mist aura radiates outward away from 
+her hands and feet in all directions, then contracts back, then 
+expands again — pulsing breath of energy. The expanding aura visibly 
+fills more of the frame with each pulse. Her hair and dress flow 
+outward away from her body during the expansion, then settle during 
+contraction. Her eyes are OPEN looking focused. The animation shows 
+2 clear pulses of the expanding aura. The character is the ONLY 
+thing in the frame — she is isolated on a SOLID COLOR PASTEL BLUE 
+BACKGROUND (specifically pastel blue, no objects, no gradients, 
+completely flat and uniform color throughout the entire video). 
+Style: hand-painted game art, painted digital, limited palette, 
+bold black outline preserved. Camera is locked at a 3/4 high-angle, 
+never moves, never zooms.
 ```
 
 ### 🎬 Prompt 4 — HIT (impact shake + mist disturbance)
@@ -286,20 +333,24 @@ in top-down view, never moves, never zooms.
 ```
 A single female ghost spirit character who is ALREADY being hit 
 (she starts in the hit-reaction pose, NOT standing idle), viewed 
-from directly above (top-down camera, fixed camera that does NOT 
-move). She is wearing a tattered ghostly white dress with ragged 
-hem, long flowing black hair with blue-tinted tips, pale white-cyan 
-skin, body slightly recoiling, eyes squeezed shut, mouth open in 
-discomfort. She receives an impact: the entire character shimmers 
-and shakes subtly for a moment, with brief white/cyan sparkles 
-appearing around her silhouette. The cyan/blue mist at her feet 
-gets disturbed/dispersed for a moment then returns to baseline. 
-Her hair and dress compress inward then return. After the impact, 
-she slightly staggers (subtle left-right motion) before recovering 
-to her idle pose. The character is the ONLY thing in the frame — 
-isolated, surrounded only by a uniform plain solid color. There 
-is NO scenery, NO environment, NO objects, NO ground plane visible. 
-Camera is locked in top-down view, never moves, never zooms.
+from a 3/4 HIGH-ANGLE view (camera positioned HIGH ABOVE the character 
+and slightly tilted forward to show her FRONT — like a Clash Royale 
+character sprite which shows character from above-but-not-directly- 
+above). FIXED camera that does NOT move. We see her FACE from this 
+high 3/4 angle, her body slightly recoiling. She is wearing a tattered 
+ghostly white dress with ragged hem, long flowing black hair with 
+blue-tinted tips, pale white-cyan skin, body slightly recoiling, eyes 
+squeezed shut, mouth open in discomfort. She receives an impact: 
+the entire character shimmers and shakes subtly for a moment, with 
+brief white/cyan sparkles appearing around her silhouette. The 
+cyan/blue mist at her feet gets disturbed/dispersed for a moment 
+then returns to baseline. Her hair and dress compress inward then 
+return. After the impact, she slightly staggers (subtle left-right 
+motion) before recovering to her idle pose. The character is the 
+ONLY thing in the frame — she is isolated on a SOLID COLOR PASTEL 
+BLUE BACKGROUND (specifically pastel blue, no objects, no gradients, 
+completely flat and uniform color throughout the entire video). 
+Camera is locked at a 3/4 high-angle, never moves, never zooms.
 ```
 
 ### 🎬 Prompt 5 — DEATH (ethereal dissolve upward)
@@ -309,24 +360,27 @@ Camera is locked in top-down view, never moves, never zooms.
 ```
 A single female ghost spirit character who is ALREADY dying / 
 dissolving (she starts in mid-fade, NOT standing solid), viewed 
-from directly above (top-down camera, fixed camera that does NOT 
-move). She is wearing a tattered ghostly white dress with ragged 
-hem, long flowing black hair with blue-tinted tips, pale white-cyan 
-skin. Her body is becoming increasingly TRANSLUCENT, FADING from 
-her feet UPWARD. Her dress and hair LIFT upward away from her body 
-as if being pulled by an invisible force into the camera direction 
-(upward, toward the viewer). Cyan/blue mist spiral particles float 
-upward from her body throughout the animation. Her expression is 
-SERENE and ACCEPTING (eyes still downcast but mouth slightly soft 
-and peaceful, no pain). The animation shows the character becoming 
-more and more translucent from the bottom up, with cyan particles 
-floating up, until her silhouette is barely visible — then she has 
-dissolved. This is the moment of death/despawn/return-to-spirit-
-world. Dignified, not violent. The character is the ONLY thing in 
-the frame — isolated, surrounded only by a uniform plain solid 
-color. There is NO scenery, NO environment, NO objects, NO ground 
-plane visible. The outline slowly fades as she dissolves. Camera 
-is locked in top-down view, never moves, never zooms.
+from a 3/4 HIGH-ANGLE view (camera positioned HIGH ABOVE the character 
+and slightly tilted forward to show her FRONT — like a Clash Royale 
+character sprite which shows character from above-but-not-directly- 
+above). FIXED camera that does NOT move. We see her FACE from this 
+high 3/4 angle, expression serene and accepting. She is wearing a 
+tattered ghostly white dress with ragged hem, long flowing black 
+hair with blue-tinted tips, pale white-cyan skin. Her body is becoming 
+increasingly TRANSLUCENT, FADING from her feet UPWARD. Her dress and 
+hair LIFT upward away from her body as if being pulled by an invisible 
+force. Cyan/blue mist spiral particles float upward from her body 
+throughout the animation. Her expression is SERENE and ACCEPTING 
+(mouth slightly soft and peaceful, no pain). The animation shows 
+the character becoming more and more translucent from the bottom 
+up, with cyan particles floating up, until her silhouette is barely 
+visible — then she has dissolved. This is the moment of death/
+despawn/return-to-spirit-world. Dignified, not violent. The 
+character is the ONLY thing in the frame — she is isolated on a 
+SOLID COLOR PASTEL BLUE BACKGROUND (specifically pastel blue, no 
+objects, no gradients, completely flat and uniform color throughout 
+the entire video). The outline slowly fades as she dissolves. 
+Camera is locked at a 3/4 high-angle, never moves, never zooms.
 ```
 
 ---
