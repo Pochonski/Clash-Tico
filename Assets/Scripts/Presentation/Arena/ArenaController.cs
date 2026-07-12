@@ -154,12 +154,19 @@ namespace ClashTico.Presentation.Arena
         {
             if (_arenaSprite != null)
             {
+                Vector2 spriteSize = _arenaSprite.rect.size;
+                float ppu = _arenaSprite.pixelsPerUnit;
+                Vector2 naturalSize = new Vector2(spriteSize.x / ppu, spriteSize.y / ppu);
+
                 var arena = new GameObject("Arena");
                 var sr = arena.AddComponent<SpriteRenderer>();
                 sr.sprite = _arenaSprite;
                 sr.color = Color.white;
                 sr.sortingOrder = -1;
-                arena.transform.localScale = new Vector3(_widthTiles, _heightTiles, 1f);
+                arena.transform.localScale = new Vector3(
+                    _widthTiles / Mathf.Max(0.001f, naturalSize.x),
+                    _heightTiles / Mathf.Max(0.001f, naturalSize.y),
+                    1f);
                 arena.transform.position = new Vector3(_widthTiles / 2f, _heightTiles / 2f, 0f);
             }
             else

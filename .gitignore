@@ -46,3 +46,6 @@ crashlytics-build.env
 
 # ============= Generated docs =============
 *.orig
+
+# Unity auto-generated folder (sprite variants etc.)
+GeneratedAssets/

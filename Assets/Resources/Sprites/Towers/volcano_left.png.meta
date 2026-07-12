@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 1a35ee56d7fa4f1b8668762cceaf24d5
+labels:
+- UnityAI
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
