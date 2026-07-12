@@ -16,8 +16,8 @@ namespace ClashTico.Presentation.Arena
         [SerializeField] private string[] _deckCardIds = new[]
         {
             "la_llorona", "la_llorona", "la_llorona",
-            "el_duende", "el_duende", "el_duende",
-            "la_muerte", "la_muerte"
+            "la_llorona", "la_llorona", "la_llorona",
+            "la_llorona", "la_llorona"
         };
         [SerializeField] private int _startingElixir = 5;
         [SerializeField] private int _maxElixir = 10;

@@ -108,7 +108,7 @@ Assets/
 
 | # | Carta | Estado | Archivo |
 |---|---|---|---|
-| 1 | La Llorona | ✅ | `LaLloronaPersonaje.jpg` o `LaLloronaSprite.jpg` (elegir el mejor) |
+| 1 | La Llorona | ✅ | `Resources/Sprites/Cards/la_llorona.png` (3 variantes en Downloads) |
 | 2 | La Cegua | ❌ | NO GENERADO |
 | 3 | El Cadejo | ❌ | NO GENERADO |
 | 4 | El Pisiuicas | ❌ | NO GENERADO |
@@ -121,9 +121,9 @@ Assets/
 | 11 | El Malacrianza | ❌ | NO GENERADO |
 | 12 | La Bruja | ❌ | NO GENERADO |
 
-**⚠️ Realidad**: solo La Llorona tiene sprite generado (3 variaciones disponibles). Las otras 11 cartas siguen con cuadrados de color placeholder hasta que se generen sus sprites.
+**⚠️ Realidad**: solo La Llorona tiene sprite. Las otras 11 cartas siguen con cuadrados de color placeholder hasta que se generen sus sprites.
 
-**Decisión a tomar**: ¿se prioriza generar los 11 sprites restantes, o se integra La Llorona primero como piloto y después se escalan los demás?
+**Para Phase 2 MVP**: el deck default usa 8 copias de `la_llorona` (modificable en el Inspector de `PlayerMatchController._deckCardIds`). Cuando se generen sprites de las otras cartas, agregar variedad cambiando el array.
 
 **Variaciones disponibles de La Llorona** (en `/personajes/`):
 - `LaLloronaPersonaje.jpg` — portrait de personaje completo
