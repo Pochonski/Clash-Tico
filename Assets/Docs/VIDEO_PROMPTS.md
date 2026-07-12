@@ -70,6 +70,43 @@ starts walking".
 continuing throughout)"** + **"she does NOT start standing on the
 ground — she starts mid-air, mid-stride"**.
 
+### Error 3 — "Background added even when you said not to"
+
+**Síntoma**: la IA agrega fondo estático aunque el prompt dice "no
+background". Especialmente cuando el prompt tiene la palabra
+"background" en él (incluso en negativo).
+
+**Causa raíz**: la palabra **"background"** dispara al modelo a
+generar uno. Decir "no background" aún así lo activa (modelos leen
+mejor positividad que negación de palabras visuales).
+
+**Fix**:
+1. **Eliminar TODA mención de "background"** del prompt (incluso
+   "the background is static" lo genera). Sustituir por frases
+   como "isolated character", "only thing in the frame",
+   "surrounded by uniform color".
+2. Usar una **lista larga de exclusiones**: NO background, NO scenery,
+   NO environment, NO ground plane, NO landscape, NO sky, NO floor,
+   NO walls, NO horizon, NO objects, NO foliage, NO atmosphere.
+3. Reforzar **"the character is the ONLY thing in the frame"** que
+   es una prohibición visual explícita.
+
+### Error 4 — "Stays in place instead of walking"
+
+**Síntoma**: la IA deja al personaje en el centro del frame sin
+desplazarse, o solo con movimiento sutil de bobbing.
+
+**Causa**: "stays near center of the frame" o "bobs up and down" no es
+una caminata, es un idle con bobbing.
+
+**Fix**:
+- Ser explícito: **"she continuously moves across the frame from
+  one side toward the other side in a CLEAR walking direction"**
+- Indicar la dirección: **"from left to right, or from top to
+  bottom"**
+- Aclarar **"NOT just bobbing in place, NOT just standing still,
+  NOT just swaying"** (negaciones específicas)
+
 ### Cómo evitar nuevos errores similares
 
 Reglas generales al construir cualquier prompt de animación:
@@ -82,6 +119,16 @@ Reglas generales al construir cualquier prompt de animación:
    plane", "she does NOT start standing"
 4. **Si la pose es específica** (ATTACK T-pose, DEATH translucent),
    decirla como estado inicial antes de la animación
+5. **🚫 NO uses la palabra "background"** en ningún prompt. Usa
+   "isolated", "only thing", "surrounded by uniform color"
+6. **Hacé que la dirección del movimiento sea clara**: "left to
+   right", "top to bottom". "Moving forward" es ambiguo
+7. **Anclar la cámara al inicio y al final** del prompt ("Camera
+   is locked in top-down view, never moves, never zooms")
+8. **Diferenciar "stays in place" de movimiento**: si querés que se
+   mueva, decí "across the frame", "from one side to the other"
+9. **Diferenciar "bobbing" de "walking"**: si querés avanzar,
+   especificá desplazamiento de la posición
 
 ### ⚠️ Reglas críticas para AI video
 
@@ -128,32 +175,48 @@ in the air, surrounded only by her mist aura.
 
 ### 🎬 Prompt 2 — WALK (gentle forward bobbing)
 
-**Uso**: estado walk, simulando avance sutil desde top-down
+**Uso**: estado walk, simulando avance claro desde top-down
 
-⚠️ **Misma lección aprendida**: reforzar que el character **ya está**
-flotando + caminando desde el inicio. No aparece de nuevo, no se
-eleva desde el suelo.
+⚠️ **Doble lección aprendida** (errores reales del usuario):
+1. "She stays near the center of the frame while swaying" — la IA
+   interpretó como "stays in place", no caminó hacia adelante. Fix:
+   decir **explícitamente que se mueve a través del frame**.
+2. "The background is static" — la IA agregó un background fijo
+   en lugar de ignorarlo. Fix: **eliminar TODA referencia a
+   "background"** (la palabra misma dispara al modelo a generar uno).
+   Usar solo frases negativas: "there is NO background, NO scenery, etc."
 
 ```
-A single female ghost spirit character who is ALREADY floating 
-slightly above the ground and ALREADY walking (subtle bobbing 
-motion continuing throughout), viewed from directly above (top-down 
-camera, fixed camera that does NOT move). She does NOT start 
-standing on the ground — she starts mid-air, mid-stride. She is 
-wearing a tattered ghostly white dress with ragged hem, long flowing 
-black hair with blue-tinted tips, pale white-cyan skin, hands 
-slightly in walking pose (open palms). The character sways gently 
-side-to-side (small lateral movement suggesting walking) and her 
-body bobs up and down a few pixels in walking rhythm. The camera 
-does NOT follow her — she stays near the center of the frame while 
-swaying, and the background is static. Hair and dress drift gently 
-backward (away from camera direction, showing motion trail). The 
-cyan/blue mist at her feet kicks up slightly behind her feet, 
-pulsing stronger on each step. Subtle bobbing motion only — no big 
-displacement, no zoom, no rotation. Style: hand-painted game art, 
-painted digital, limited palette, bold black outline preserved. 
-Maintain the artwork style. Camera is locked in top-down view. 
-There is NO ground plane visible underneath her — she is in the air.
+A single female ghost spirit character who is walking forward 
+throughout the entire video (she continuously moves across the frame 
+from one side toward the other side in a CLEAR walking direction — 
+left to right, or top to bottom — visibly progressing each frame, 
+NOT just bobbing in place, NOT just standing still, NOT just 
+swaying — she is genuinely walking forward at a steady pace), 
+viewed from directly above (top-down camera, fixed camera that does 
+NOT move — the camera stays still but the character moves through it 
+from one side to the other). She is wearing a tattered ghostly 
+white dress with ragged hem, long flowing black hair with blue-tinted 
+tips, pale white-cyan skin, hands with palms open, arms swinging 
+slightly with each step in a natural walking rhythm. Her legs 
+visibly alternate forward and back (clear walking motion visible 
+from above — one leg forward, one leg back, repeating). Her hair 
+and dress flow gently backward (away from direction of motion, 
+showing motion trail). The cyan/blue mist at her feet kicks up 
+slightly behind her feet with each step, pulsing stronger with 
+motion. Throughout the entire 4 seconds the walking motion is 
+steady and continuous — she is clearly walking, NOT standing still, 
+NOT just bobbing. There is NO background, NO scenery, NO environment, 
+NO ground plane, NO landscape, NO sky, NO floor, NO walls, NO 
+horizon, NO objects, NO foliage, NO atmosphere, NO scenery at all 
+— the character is the ONLY thing in the frame, isolated, 
+surrounded only by a uniform plain solid color (the same color 
+throughout the entire video, no movement, no scenery shifting). 
+Style: hand-painted game art, painted digital, limited palette 
+(white dress, black hair, cyan/blue mist), bold black outline 
+preserved. Maintain the artwork style without dramatic changes to 
+the character. Camera is locked in top-down view, never moves, never 
+zooms, never pans.
 ```
 
 ### 🎬 Prompt 3 — ATTACK (aura expanding outward)
@@ -161,21 +224,26 @@ There is NO ground plane visible underneath her — she is in the air.
 **Uso**: estado attack, el "Llanto Fantasmal" emitiendo una aura
 
 ```
-A single female ghost spirit character casting an ability, viewed 
-from directly above (top-down camera, fixed camera that does NOT 
-move). She is wearing a tattered ghostly white dress with ragged 
-hem, long flowing black hair with blue-tinted tips, pale white-cyan 
-skin. She has both arms outstretched HORIZONTALLY to both sides at 
-shoulder height (T-pose variation). An EXPANDING CIRCULAR cyan/blue 
-mist aura radiates outward away from her hands and feet in all 
-directions, then contracts back, then expands again — pulsing breath 
-of energy. The expanding aura visibly fills more of the frame with 
-each pulse. Her hair and dress flow outward away from her body 
-during the expansion, then settle during contraction. Her eyes are 
-OPEN looking directly at the camera (which is above her). The 
-animation shows 2 clear pulses of the expanding aura. Style: 
-hand-painted game art, painted digital, limited palette, bold black 
-outline preserved. Camera is locked in top-down view.
+A single female ghost spirit character who is ALREADY casting an 
+ability (she starts in the casting pose, NOT standing idle, NOT 
+floating idle), viewed from directly above (top-down camera, fixed 
+camera that does NOT move). She is wearing a tattered ghostly white 
+dress with ragged hem, long flowing black hair with blue-tinted tips, 
+pale white-cyan skin. She has both arms outstretched HORIZONTALLY 
+to both sides at shoulder height (T-pose variation, this is her 
+casting pose throughout). An EXPANDING CIRCULAR cyan/blue mist aura 
+radiates outward away from her hands and feet in all directions, 
+then contracts back, then expands again — pulsing breath of energy. 
+The expanding aura visibly fills more of the frame with each pulse. 
+Her hair and dress flow outward away from her body during the 
+expansion, then settle during contraction. Her eyes are OPEN looking 
+directly at the camera (which is above her). The animation shows 
+2 clear pulses of the expanding aura. Style: hand-painted game art, 
+painted digital, limited palette, bold black outline preserved. The 
+character is the ONLY thing in the frame — isolated, surrounded 
+only by a uniform plain solid color. There is NO scenery, NO 
+environment, NO objects, NO ground plane visible. Camera is locked 
+in top-down view, never moves, never zooms.
 ```
 
 ### 🎬 Prompt 4 — HIT (impact shake + mist disturbance)
@@ -183,7 +251,8 @@ outline preserved. Camera is locked in top-down view.
 **Uso**: estado hit, momento de recibir daño
 
 ```
-A single female ghost spirit character reacting to impact, viewed 
+A single female ghost spirit character who is ALREADY being hit 
+(she starts in the hit-reaction pose, NOT standing idle), viewed 
 from directly above (top-down camera, fixed camera that does NOT 
 move). She is wearing a tattered ghostly white dress with ragged 
 hem, long flowing black hair with blue-tinted tips, pale white-cyan 
@@ -194,9 +263,10 @@ appearing around her silhouette. The cyan/blue mist at her feet
 gets disturbed/dispersed for a moment then returns to baseline. 
 Her hair and dress compress inward then return. After the impact, 
 she slightly staggers (subtle left-right motion) before recovering 
-to her idle pose. Style: hand-painted game art, painted digital, 
-limited palette, bold black outline preserved. Camera is locked in 
-top-down view.
+to her idle pose. The character is the ONLY thing in the frame — 
+isolated, surrounded only by a uniform plain solid color. There 
+is NO scenery, NO environment, NO objects, NO ground plane visible. 
+Camera is locked in top-down view, never moves, never zooms.
 ```
 
 ### 🎬 Prompt 5 — DEATH (ethereal dissolve upward)
@@ -204,24 +274,26 @@ top-down view.
 **Uso**: estado death, momento de desaparecer / elevarse
 
 ```
-A single female ghost spirit character dissolving away / ascending 
-to the spirit world, viewed from directly above (top-down camera, 
-fixed camera that does NOT move). She is wearing a tattered ghostly 
-white dress with ragged hem, long flowing black hair with blue-tinted 
-tips, pale white-cyan skin. Her body is becoming increasingly 
-TRANSLUCENT, FADING from her feet UPWARD. Her dress and hair LIFT 
-upward away from her body as if being pulled by an invisible force 
-into the camera direction. Cyan/blue mist spiral particles float 
+A single female ghost spirit character who is ALREADY dying / 
+dissolving (she starts in mid-fade, NOT standing solid), viewed 
+from directly above (top-down camera, fixed camera that does NOT 
+move). She is wearing a tattered ghostly white dress with ragged 
+hem, long flowing black hair with blue-tinted tips, pale white-cyan 
+skin. Her body is becoming increasingly TRANSLUCENT, FADING from 
+her feet UPWARD. Her dress and hair LIFT upward away from her body 
+as if being pulled by an invisible force into the camera direction 
+(upward, toward the viewer). Cyan/blue mist spiral particles float 
 upward from her body throughout the animation. Her expression is 
 SERENE and ACCEPTING (eyes still downcast but mouth slightly soft 
 and peaceful, no pain). The animation shows the character becoming 
 more and more translucent from the bottom up, with cyan particles 
 floating up, until her silhouette is barely visible — then she has 
 dissolved. This is the moment of death/despawn/return-to-spirit-
-world. Dignified, not violent. Style: hand-painted game art, painted 
-digital, limited palette, bold black outline preserved (slowly 
-fading the outline too as she dissolves). Camera is locked in 
-top-down view.
+world. Dignified, not violent. The character is the ONLY thing in 
+the frame — isolated, surrounded only by a uniform plain solid 
+color. There is NO scenery, NO environment, NO objects, NO ground 
+plane visible. The outline slowly fades as she dissolves. Camera 
+is locked in top-down view, never moves, never zooms.
 ```
 
 ---
