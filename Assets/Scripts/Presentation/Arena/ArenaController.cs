@@ -108,15 +108,30 @@ namespace ClashTico.Presentation.Arena
         private void LoadSpritesFromResources()
         {
             if (_arenaSprite == null)
+            {
                 _arenaSprite = Resources.Load<Sprite>("Sprites/Environment/arena");
+                Debug.Log($"[Arena] arena sprite: {(_arenaSprite != null ? "LOADED " + _arenaSprite.name + " " + _arenaSprite.rect.size : "FAILED")}");
+            }
             if (_volcanoLeftSprite == null)
+            {
                 _volcanoLeftSprite = Resources.Load<Sprite>("Sprites/Towers/volcano_left");
+                Debug.Log($"[Arena] volcano_left sprite: {(_volcanoLeftSprite != null ? "LOADED " + _volcanoLeftSprite.name : "FAILED")}");
+            }
             if (_volcanoRightSprite == null)
+            {
                 _volcanoRightSprite = Resources.Load<Sprite>("Sprites/Towers/volcano_right");
+                Debug.Log($"[Arena] volcano_right sprite: {(_volcanoRightSprite != null ? "LOADED " + _volcanoRightSprite.name : "FAILED")}");
+            }
             if (_archerTowerLeftSprite == null)
+            {
                 _archerTowerLeftSprite = Resources.Load<Sprite>("Sprites/Towers/archer_tower_left");
+                Debug.Log($"[Arena] archer_tower_left sprite: {(_archerTowerLeftSprite != null ? "LOADED " + _archerTowerLeftSprite.name : "FAILED")}");
+            }
             if (_archerTowerRightSprite == null)
+            {
                 _archerTowerRightSprite = Resources.Load<Sprite>("Sprites/Towers/archer_tower_right");
+                Debug.Log($"[Arena] archer_tower_right sprite: {(_archerTowerRightSprite != null ? "LOADED " + _archerTowerRightSprite.name : "FAILED")}");
+            }
 
             int loaded = 0;
             if (_arenaSprite != null) loaded++;
@@ -124,7 +139,7 @@ namespace ClashTico.Presentation.Arena
             if (_volcanoRightSprite != null) loaded++;
             if (_archerTowerLeftSprite != null) loaded++;
             if (_archerTowerRightSprite != null) loaded++;
-            Debug.Log($"[Arena] Loaded {loaded}/5 sprites from Resources (rest will use runtime fallback)");
+            Debug.Log($"[Arena] Loaded {loaded}/5 sprites from Resources");
         }
 
         private void BuildArena()
