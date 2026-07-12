@@ -1,0 +1,48 @@
+# ============= Unity =============
+/Library/
+/Logs/
+/Temp/
+/UserSettings/
+/Builds/
+/obj/
+/MemoryCaptures/
+
+# ============= Generated =============
+*.csproj
+*.unityproj
+*.sln
+!Clash Tico.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ============= OS =============
+.DS_Store
+Thumbs.db
+[Ss]ettings/
+
+# ============= IDE =============
+.vscode/
+.idea/
+*.swp
+*~
+*.bak
+
+# ============= Unity-specific =============
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.env
+
+# ============= Generated docs =============
+*.orig

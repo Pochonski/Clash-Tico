@@ -1,0 +1,20 @@
+{
+    "name": "ClashTico.Presentation",
+    "rootNamespace": "ClashTico.Presentation",
+    "references": [
+        "ClashTico.Domain",
+        "ClashTico.Application",
+        "ClashTico.Infrastructure",
+        "Unity.Netcode.Runtime",
+        "Unity.Cinemachine",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": []
+}
