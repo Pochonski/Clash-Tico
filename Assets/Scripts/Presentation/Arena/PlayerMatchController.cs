@@ -4,6 +4,7 @@ using UnityEngine;
 using ClashTico.Application.UseCases;
 using ClashTico.Domain.Entities;
 using ClashTico.Domain.Enums;
+using ClashTico.Domain.Repositories;
 using ClashTico.Domain.ValueObjects;
 using ClashTico.Domain.Services;
 using ClashTico.Presentation.Cards;
