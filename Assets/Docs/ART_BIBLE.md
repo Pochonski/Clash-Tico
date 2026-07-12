@@ -434,6 +434,13 @@ generar las 5 poses (idle, walk, attack, hit, death) de una carta,
 necesitás **múltiples prompts** o un **sprite sheet** que contenga
 todas en una grid.
 
+⚠️ **REGLA CRÍTICA — Top-Down Camera**: el juego tiene cámara
+vista desde arriba (top-down), como Clash Royale. **Todas las poses
+deben ser FRONT-FACING (mirando al espectador/cámara), nunca de
+perfil ni de espaldas**. Si el modelo genera vista lateral, las
+animaciones se ven mal en gameplay porque la cámara siempre está
+arriba. Cada pose debe leerse correctamente desde arriba.
+
 **Workflow recomendado**:
 
 1. **Empezar con sprite-sheet prompt** (§12.6.a) → genera las 5 poses
@@ -450,15 +457,23 @@ todas en una grid.
 
 Genera las 5 poses en una sola grid 3x2.
 
+⚠️ **CLAVE — vista top-down**: todas las poses son **front-facing**,
+mirando al espectador (que es la cámara del juego desde arriba). El
+modelo debe entender que el "frente" es hacia arriba del canvas.
+
 ```
 Stylized dark fantasy character sprite sheet, isolated on plain flat
 solid color background (no scenery, no landscape, no environment,
 no trees, no sky, no ground, no horizon, no moon, no river),
 single character repeated in 6 cells arranged in a 3-column by
 2-row grid layout (each cell same size, same character, same camera
-angle, same lighting, same outfit, only the POSE different per cell),
+angle: TOP-DOWN / OVERHEAD view, same lighting, same outfit, only the
+POSE different per cell),
+TOP-DOWN ORTHOGRAPHIC CAMERA, all characters FACING THE VIEWER
+(front view, never profile, never from behind, never side view,
+never 3/4 angle — strictly head-on as seen from above),
 hand-painted game art,
-inspired by Clash Royale character sprites,
+inspired by Clash Royale character sprites (which are also top-down),
 high silhouette clarity readable at 64x64 px when scaled down,
 slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
 larger head and detailed hands for hand-craft feel,
@@ -472,42 +487,59 @@ flatshaded volume (3 levels max: shadow, base, highlight),
 for a collectible strategy game character sprite sheet.
 
 Costa Rican folklore character, La Llorona — character sprite sheet
-with 6 distinct key poses arranged in a 3-column by 2-row grid.
+with 6 distinct key poses arranged in a 3-column by 2-row grid,
+all viewed from directly above (top-down), all facing the viewer.
 
 Each of the 6 cells shows the same character (Female ghost spirit
-in a tattered ghostly white dress with ragged hem that fades into
-mist near her feet, extremely long flowing black hair with blue-tinted
+in a tattered ghostly white dress with ragged hem that fades into mist
+near her feet, extremely long flowing black hair with blue-tinted
 tips spreading around her shoulders, pale white-cyan skin with
 sorrowful expression, hands open, palms down, fingers splayed,
 glowing cyan/blue mist aura around her feet) in a different pose:
+ALL POSES ARE FRONT-FACING (looking up at the viewer), NEVER profile,
+NEVER side view, NEVER 3/4 angle. ONLY the body pose/gesture
+changes between cells.
 
 Cell 1 (top-left): IDLE POSE — standing slightly above ground,
-arms relaxed at sides, head slightly tilted, serene mournful
-expression. Subtle hovering/breathing pose.
+arms relaxed at sides with hands open palms forward (toward viewer),
+head straight facing viewer, serene mournful expression looking
+directly at viewer. Subtle hovering/breathing pose. Both feet
+visible symmetrically.
 
-Cell 2 (top-center): WALK POSE — leaning forward, one leg ahead of
-the other, arms swinging naturally, hair flowing backward,
-expressing forward movement. Mid-stride frozen pose.
+Cell 2 (top-center): WALK POSE — body leaning very slightly forward
+toward viewer (chest pressed forward), arms swinging slightly forward
+left + back right symmetrically, hair flowing BACKWARD away from
+viewer (away from camera perspective), expressing forward movement.
+Viewed straight from front: legs in front-view stride (visible
+alternating left and right, NOT side-view stride), both feet visible.
 
-Cell 3 (top-right): ATTACK POSE — arms extended forward in a
-projecting gesture as if releasing a wave of cyan/blue mist
-toward an unseen enemy, dress and hair flowing backward from the
-force, expression focused and determined.
+Cell 3 (top-right): ATTACK POSE — arms raised slightly UP toward
+viewer (from top-down it looks like arms reaching forward/up in
+gesture), hands open palms forward as if pushing a wave of
+cyan/blue mist OUT toward the viewer (which is the "forward" in
+top-down). Dress and hair flowing backward AWAY from viewer. Eyes
+looking directly at viewer, expression focused and determined.
 
-Cell 4 (bottom-left): HIT POSE — body recoiling slightly backward,
-arms slightly raised defensively near chest, head tilted back in
-pain, eyes squeezed shut, dress compressed with impact.
+Cell 4 (bottom-left): HIT POSE — body recoiling SLIGHTLY backward
+(away from viewer), arms pulled in defensively near chest/center,
+head tilted slightly back from impact, eyes squeezed shut, mouth open
+in slight discomfort. Front-facing view, both shoulders visible.
 
 Cell 5 (bottom-center): DEATH/DISAPPEAR POSE — body becoming
-translucent/ethereal, fading from the feet upward, expression
-serene, dress and hair lifting upward as if dissolving into mist.
+translucent/ethereal, fading from the feet upward, expression serene
+and accepting, dress and hair lifting upward away from body.
+Viewed from above, character dissolves INTO the camera direction
+(upward). Both feet visible dissolving upward.
 
-Cell 6 (bottom-right): ALTERNATE FRAME — chose any of the above
-poses for variety.
+Cell 6 (bottom-right): IDLE VARIANT — same idle pose but a slight
+breathing/hover offset for animation loop seamlessness. Slightly
+higher or lower than Cell 1.
 
 All 6 poses must show the EXACT SAME CHARACTER (same outfit, same
 hair, same face, same colors, same proportions) — only the pose
-differs. Consistency is critical.
+differs. Consistency is critical. All poses must read CLEARLY from a
+top-down camera perspective, with the character visibly FACING
+UPWARD toward the viewer.
 
 Never comical. Never a meme. Respectful representation of Costa
 Rican folklore. Approachable, not grotesque. Ethereal and mournful.
@@ -531,15 +563,21 @@ extraction.
 Si el sprite-sheet sale inconsistente, usar estos 5 prompts
 individuales. Cada prompt genera **una imagen con esa única pose**.
 
+⚠️ Todos son **top-down / overhead, front-facing (mirando al
+espectador), nunca de perfil, nunca de espaldas, nunca 3/4**.
+
 **Todos comparten esta cabecera** (el character design fijo):
 
 ```
-Stylized dark fantasy character portrait, isolated on plain flat
-solid color background (no scenery, no landscape, no environment,
+Stylized dark fantasy character portrait sprite, isolated on plain
+flat solid color background (no scenery, no landscape, no environment,
 no trees, no sky, no ground, no horizon, no moon, no river),
 single character only,
+TOP-DOWN ORTHOGRAPHIC CAMERA, character FACING THE VIEWER (front
+view, never profile, never from behind, never side view, never 3/4
+angle — strictly head-on as seen from above),
 hand-painted game art,
-inspired by Clash Royale character sprites,
+inspired by Clash Royale character sprites (which are also top-down),
 high silhouette clarity readable at 64x64 px when scaled down,
 slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
 larger head and detailed hands for hand-craft feel,
@@ -564,6 +602,10 @@ terrifying. Hands open, palms down, fingers splayed in mournful
 reaching gesture. A glowing cyan/blue mist aura wraps around her
 feet only and rises slightly upward.
 
+Front-facing view (the character is looking up at the camera/viewer).
+Never profile, never from behind. Both shoulders and both feet
+clearly visible symmetrically.
+
 Never comical. Never a meme. Respectful representation of Costa
 Rican folklore. Approachable, not grotesque. Ethereal and mournful.
 
@@ -574,7 +616,11 @@ Background: TRANSPARENT (preferred) OR simple flat solid color
 (no scenery, no environment). Use a muted dark color (warm dark grey,
 deep navy) if not transparent.
 
-Lighting: front-lit, even illumination, no dramatic shadows.
+Lighting: top-lit (light from above, since camera is overhead),
+even illumination across the character, no dramatic shadows,
+no environmental lighting. Subtle ambient occlusion under the feet
+only (if present).
+
 Subject fully inside the frame with margin on all sides (padding ~28px).
 
 No text, no watermark, no UI elements, no border, no card frame.
@@ -589,63 +635,75 @@ idéntico entre poses para consistencia visual).
 
 ---
 
-**Pose 1 — IDLE**:
+**Pose 1 — IDLE** (FRONT-FACING):
 
 ```
-IDLE standing pose. Character floats slightly above ground, arms
-relaxed at her sides with hands open (palms facing forward slightly),
-head tilted slightly to one side, serene mournful expression,
-shoulders relaxed. Subtle floating / hovering indication. The cyan/blue
-mist aura at the feet is at its calm baseline (small gentle swirl).
+IDLE standing pose, top-down view, character faces viewer. Front-
+facing posture: both shoulders, both arms, both feet visible
+symmetrically. Character floats slightly above ground, arms
+relaxed at her sides with hands open palms slightly forward (toward
+viewer), head straight facing viewer (not tilted), serene mournful
+expression looking directly at viewer. Subtle floating/hovering
+indication (slight vertical offset). The cyan/blue mist aura at the
+feet is at its calm baseline (small gentle swirl around feet only).
 Hair settles naturally around shoulders without wind motion.
 THIS IS THE REFERENCE FRAME — all other poses should look like
-variations of this base.
+front-facing variations of this base.
 ```
 
-**Pose 2 — WALK**:
+**Pose 2 — WALK** (FRONT-FACING):
 
 ```
-WALK mid-stride pose. Character leans forward slightly with one leg
-ahead of the other (about to take a step), arms swinging naturally
-(forward arm bent up, rear arm back), hair flowing gently backward
-expressing forward motion. Expression unchanged from idle. The
-cyan/blue mist at the feet kicks up slightly behind one foot
-suggesting motion trail.
+WALK mid-stride pose, top-down view, character faces viewer. Front-
+facing posture: shoulders visible, arms in alternating forward/back
+swinging (visible symmetrically from front), legs visible in stride
+(one foot slightly forward, the other slightly back BUT BOTH FEET
+VISIBLE FROM FRONT, never side-view stride). Body leaning very
+slightly forward toward viewer. Hair flowing gently BACKWARD away
+from viewer (away from camera direction). Expression unchanged
+from idle. The cyan/blue mist at the feet kicks up slightly behind
+one foot suggesting motion trail.
 ```
 
-**Pose 3 — ATTACK**:
+**Pose 3 — ATTACK** (FRONT-FACING):
 
 ```
-ATTACK casting pose. Character arms extended forward in a projecting
-gesture, palms facing forward as if releasing a wave of cyan/blue
-mist toward an unseen enemy in front of her. Dress and hair flowing
-backward from the force of the gesture. Expression focused and
-determined — eyes slightly open (not fully downcast), mouth closed
-with serious intent. The cyan/blue mist at the feet extends forward
-in a wave direction. This is the moment of releasing the "Llanto
-Fantasmal" ability.
+ATTACK casting pose, top-down view, character faces viewer. Front-
+facing posture: arms raised slightly UP and OUTWARD toward viewer
+(both arms visible, hands open palms toward viewer as if pushing a
+wave forward), the cyan/blue mist extends OUT toward viewer (the
+"forward" in top-down). Dress and hair flowing BACKWARD away from
+viewer, away from camera. Eyes looking directly at viewer, expression
+focused and determined — eyes slightly open (not fully downcast),
+mouth closed with serious intent. This is the moment of releasing
+the "Llanto Fantasmal" ability toward the viewer/forward direction.
 ```
 
-**Pose 4 — HIT**:
+**Pose 4 — HIT** (FRONT-FACING):
 
 ```
-HIT reaction pose. Character body recoils backward slightly, arms
-slightly raised defensively in front of chest, head tilted back
-slightly in pain, eyes squeezed shut, mouth open in slight
-discomfort. Dress and hair compress with the impact. The cyan/blue
-mist at the feet stays at base level (no active ability).
+HIT reaction pose, top-down view, character faces viewer. Front-
+facing posture: shoulders visible, arms pulled in defensively near
+chest/center, head tilted slightly back from impact (NOT away),
+eyes squeezed shut, mouth open in slight discomfort. Body recoiling
+slightly backward (away from viewer). Dress and hair compress with
+the impact. The cyan/blue mist at the feet stays at base level (no
+active ability).
 ```
 
-**Pose 5 — DEATH**:
+**Pose 5 — DEATH** (FRONT-FACING):
 
 ```
-DEATH / DISAPPEAR pose. Character body becoming translucent/ethereal,
-fading from the feet upward, expression serene and accepting. Dress
-and hair lifting upward as if dissolving into the cyan/blue mist.
-Some particles of light/spirit floating up from her body. The
-mist aura at the feet expands and lifts up surrounding her silhouette.
-This is the moment of dying, despawn, or returning to the spirit
-world. Dignified, not violent.
+DEATH / DISAPPEAR pose, top-down view, character faces viewer.
+Front-facing posture: body becoming translucent/ethereal, fading
+from the feet upward, expression serene and accepting, dress and
+hair lifting UPWARD away from body (toward viewer). Viewed from
+above, character dissolves INTO the camera direction (upward = toward
+viewer). Both feet visible dissolving into cyan/blue mist. Some
+particles of light/spirit floating up from her body. The mist aura
+expands and lifts up surrounding her silhouette. Dignified, not
+violent. This is the moment of dying, despawn, or returning to the
+spirit world.
 ```
 
 ---
