@@ -425,6 +425,249 @@ channel), PNG format, square aspect.
 background" al prompt del sprite, porque el modelo va a generarlo.
 Usa solo los colores planos listados arriba o transparencia.
 
+---
+
+### 12.6 Key Poses: prompts por estado de animación
+
+⚠️ **Realidad del flujo**: un prompt de IA = una imagen. Para
+generar las 5 poses (idle, walk, attack, hit, death) de una carta,
+necesitás **múltiples prompts** o un **sprite sheet** que contenga
+todas en una grid.
+
+**Workflow recomendado**:
+
+1. **Empezar con sprite-sheet prompt** (§12.6.a) → genera las 5 poses
+   en una sola imagen en grid 3x2. Útil para validar consistencia
+   visual rápida.
+2. **Si el sheet sale inconsistente** (posiciones no encajan) →
+   usar los **5 key-pose prompts individuales** (§12.6.b) y ensamblar
+   manualmente en Photoshop/Aseprite/Shoebox.
+3. **Generar frames intermedios** (animación walk/run requiere 6-8
+   frames, no solo 1) → usar el key-pose como extremo y generar
+   variaciones con la misma estructura.
+
+#### 12.6.a — Sprite Sheet Prompt (La Llorona)
+
+Genera las 5 poses en una sola grid 3x2.
+
+```
+Stylized dark fantasy character sprite sheet, isolated on plain flat
+solid color background (no scenery, no landscape, no environment,
+no trees, no sky, no ground, no horizon, no moon, no river),
+single character repeated in 6 cells arranged in a 3-column by
+2-row grid layout (each cell same size, same character, same camera
+angle, same lighting, same outfit, only the POSE different per cell),
+hand-painted game art,
+inspired by Clash Royale character sprites,
+high silhouette clarity readable at 64x64 px when scaled down,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+larger head and detailed hands for hand-craft feel,
+clean shapes with BOLD BLACK OUTLINE (2-3px thick) for visual
+separation,
+vivid colors with limited palette:
+  cyan/white dominant (60%+),
+  deep blue accents,
+  soft silver highlights,
+flatshaded volume (3 levels max: shadow, base, highlight),
+for a collectible strategy game character sprite sheet.
+
+Costa Rican folklore character, La Llorona — character sprite sheet
+with 6 distinct key poses arranged in a 3-column by 2-row grid.
+
+Each of the 6 cells shows the same character (Female ghost spirit
+in a tattered ghostly white dress with ragged hem that fades into
+mist near her feet, extremely long flowing black hair with blue-tinted
+tips spreading around her shoulders, pale white-cyan skin with
+sorrowful expression, hands open, palms down, fingers splayed,
+glowing cyan/blue mist aura around her feet) in a different pose:
+
+Cell 1 (top-left): IDLE POSE — standing slightly above ground,
+arms relaxed at sides, head slightly tilted, serene mournful
+expression. Subtle hovering/breathing pose.
+
+Cell 2 (top-center): WALK POSE — leaning forward, one leg ahead of
+the other, arms swinging naturally, hair flowing backward,
+expressing forward movement. Mid-stride frozen pose.
+
+Cell 3 (top-right): ATTACK POSE — arms extended forward in a
+projecting gesture as if releasing a wave of cyan/blue mist
+toward an unseen enemy, dress and hair flowing backward from the
+force, expression focused and determined.
+
+Cell 4 (bottom-left): HIT POSE — body recoiling slightly backward,
+arms slightly raised defensively near chest, head tilted back in
+pain, eyes squeezed shut, dress compressed with impact.
+
+Cell 5 (bottom-center): DEATH/DISAPPEAR POSE — body becoming
+translucent/ethereal, fading from the feet upward, expression
+serene, dress and hair lifting upward as if dissolving into mist.
+
+Cell 6 (bottom-right): ALTERNATE FRAME — chose any of the above
+poses for variety.
+
+All 6 poses must show the EXACT SAME CHARACTER (same outfit, same
+hair, same face, same colors, same proportions) — only the pose
+differs. Consistency is critical.
+
+Never comical. Never a meme. Respectful representation of Costa
+Rican folklore. Approachable, not grotesque. Ethereal and mournful.
+
+Each cell has a thin grey outline separating it from neighbors (for
+easy crop extraction later).
+
+No text, no labels, no watermarks, no UI elements, no card frames.
+
+Total color count per cell: max 4 colors (white dress, black hair,
+cyan/blue mist, faint blue accents).
+
+Required output: square composition (3 columns x 2 rows).
+Recommended size: 1024x1024 px (each cell ~340x500 px) or
+2048x2048 px (each cell ~683x1024 px). High resolution for later
+extraction.
+```
+
+#### 12.6.b — Key-Pose Individual Prompts (5 prompts)
+
+Si el sprite-sheet sale inconsistente, usar estos 5 prompts
+individuales. Cada prompt genera **una imagen con esa única pose**.
+
+**Todos comparten esta cabecera** (el character design fijo):
+
+```
+Stylized dark fantasy character portrait, isolated on plain flat
+solid color background (no scenery, no landscape, no environment,
+no trees, no sky, no ground, no horizon, no moon, no river),
+single character only,
+hand-painted game art,
+inspired by Clash Royale character sprites,
+high silhouette clarity readable at 64x64 px when scaled down,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+larger head and detailed hands for hand-craft feel,
+clean shapes with BOLD BLACK OUTLINE (2-3px thick) for visual
+separation,
+vivid colors with limited palette:
+  cyan/white dominant (60%+),
+  deep blue accents,
+  soft silver highlights,
+flatshaded volume (3 levels max: shadow, base, highlight),
+for a collectible strategy game character sprite.
+
+Costa Rican folklore character, La Llorona — single character,
+isolated figure, gameplay-ready game sprite for a collectible card.
+
+Female ghost spirit in a tattered ghostly white dress with a ragged
+hem that fades into mist near her feet. Extremely long flowing black
+hair with blue-tinted tips spreading around her shoulders. Pale
+white-cyan skin with sorrowful expression — large downcast eyes
+with faint blue tears, soft mournful mouth. Sad, dignified, slightly
+terrifying. Hands open, palms down, fingers splayed in mournful
+reaching gesture. A glowing cyan/blue mist aura wraps around her
+feet only and rises slightly upward.
+
+Never comical. Never a meme. Respectful representation of Costa
+Rican folklore. Approachable, not grotesque. Ethereal and mournful.
+
+Total color count: max 4 colors (white dress, black hair, cyan/blue
+mist, faint blue accents).
+
+Background: TRANSPARENT (preferred) OR simple flat solid color
+(no scenery, no environment). Use a muted dark color (warm dark grey,
+deep navy) if not transparent.
+
+Lighting: front-lit, even illumination, no dramatic shadows.
+Subject fully inside the frame with margin on all sides (padding ~28px).
+
+No text, no watermark, no UI elements, no border, no card frame.
+
+Required output: 256x256 px exactly, transparent background, PNG.
+
+POSE FOR THIS FRAME:
+```
+
+**Y luego agregas SOLO la pose específica** (lo demás se mantiene
+idéntico entre poses para consistencia visual).
+
+---
+
+**Pose 1 — IDLE**:
+
+```
+IDLE standing pose. Character floats slightly above ground, arms
+relaxed at her sides with hands open (palms facing forward slightly),
+head tilted slightly to one side, serene mournful expression,
+shoulders relaxed. Subtle floating / hovering indication. The cyan/blue
+mist aura at the feet is at its calm baseline (small gentle swirl).
+Hair settles naturally around shoulders without wind motion.
+THIS IS THE REFERENCE FRAME — all other poses should look like
+variations of this base.
+```
+
+**Pose 2 — WALK**:
+
+```
+WALK mid-stride pose. Character leans forward slightly with one leg
+ahead of the other (about to take a step), arms swinging naturally
+(forward arm bent up, rear arm back), hair flowing gently backward
+expressing forward motion. Expression unchanged from idle. The
+cyan/blue mist at the feet kicks up slightly behind one foot
+suggesting motion trail.
+```
+
+**Pose 3 — ATTACK**:
+
+```
+ATTACK casting pose. Character arms extended forward in a projecting
+gesture, palms facing forward as if releasing a wave of cyan/blue
+mist toward an unseen enemy in front of her. Dress and hair flowing
+backward from the force of the gesture. Expression focused and
+determined — eyes slightly open (not fully downcast), mouth closed
+with serious intent. The cyan/blue mist at the feet extends forward
+in a wave direction. This is the moment of releasing the "Llanto
+Fantasmal" ability.
+```
+
+**Pose 4 — HIT**:
+
+```
+HIT reaction pose. Character body recoils backward slightly, arms
+slightly raised defensively in front of chest, head tilted back
+slightly in pain, eyes squeezed shut, mouth open in slight
+discomfort. Dress and hair compress with the impact. The cyan/blue
+mist at the feet stays at base level (no active ability).
+```
+
+**Pose 5 — DEATH**:
+
+```
+DEATH / DISAPPEAR pose. Character body becoming translucent/ethereal,
+fading from the feet upward, expression serene and accepting. Dress
+and hair lifting upward as if dissolving into the cyan/blue mist.
+Some particles of light/spirit floating up from her body. The
+mist aura at the feet expands and lifts up surrounding her silhouette.
+This is the moment of dying, despawn, or returning to the spirit
+world. Dignified, not violent.
+```
+
+---
+
+### 12.7 Pipeline recomendado de frames
+
+| Paso | Acción | Herramienta |
+|------|--------|-------------|
+| 1 | Generar sprite-sheet prompt (§12.6.a) | DALL-E / Midjourney |
+| 2 | Validar consistencia visual entre 6 celdas | Inspección visual |
+| 3 | Si inconsistente: regenerar las celdas malas con key-poses individuales (§12.6.b) | DALL-E / Midjourney |
+| 4 | Extraer cada celda a PNG individual | Photoshop, Aseprite, Shoebox, ImageMagick |
+| 5 | Renombrar `Idlle_0.png`, `Walk_0.png`, `Attack_0.png`, etc. | Manual |
+| 6 | Generar **frames intermedios** de animación interpolando manualmente con spline/Aseprite | Aseprite (recomendado) |
+| 7 | Importar frames a Unity como Animation Clips | Unity Editor |
+| 8 | Validar fluidez en el juego (60 fps mínimo) | Game testing |
+
+**Nota técnica**: los modelos IA actuales no generan animation
+sprites coherentes entre frames intermedios. Por eso los pasos 6-7
+suelen ser trabajo manual. La IA te da el character design + 5 key
+poses; el frame-by-frame lo hacés vos en Aseprite.
+
 ### Workflow recomendado
 
 1. **Generar prompt 1 (illustration)** primero → más libertad creativa,
