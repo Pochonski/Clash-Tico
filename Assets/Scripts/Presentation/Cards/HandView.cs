@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using ClashTico.Domain.Entities;
 
 namespace ClashTico.Presentation.Cards
 {

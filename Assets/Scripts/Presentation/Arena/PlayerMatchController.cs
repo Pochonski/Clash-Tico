@@ -7,6 +7,7 @@ using ClashTico.Domain.Enums;
 using ClashTico.Domain.Repositories;
 using ClashTico.Domain.ValueObjects;
 using ClashTico.Domain.Services;
+using ClashTico.Infrastructure.CardAssets;
 using ClashTico.Presentation.Cards;
 
 namespace ClashTico.Presentation.Arena

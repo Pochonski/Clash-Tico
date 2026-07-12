@@ -21,7 +21,7 @@ namespace ClashTico.Presentation.Cards
             _fillBar = fillGo.AddComponent<Image>();
             _fillBar.color = new Color(0.6f, 0.2f, 0.8f, 1f);
             _fillBar.type = Image.Type.Filled;
-            _fillBar.fillMethod = FillMethod.Horizontal;
+            _fillBar.fillMethod = Image.FillMethod.Horizontal;
             _fillBar.fillOrigin = (int)Image.OriginHorizontal.Left;
             _fillBar.fillAmount = 1f;
             _fillBar.preserveAspect = false;
