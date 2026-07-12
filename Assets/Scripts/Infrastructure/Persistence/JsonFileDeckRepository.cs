@@ -14,7 +14,7 @@ namespace ClashTico.Infrastructure.Persistence
         public JsonFileDeckRepository(string filePath = null)
         {
             _filePath = filePath ?? Path.Combine(
-                Application.persistentDataPath, "clash_tico_decks.json");
+                UnityEngine.Application.persistentDataPath, "clash_tico_decks.json");
         }
 
         public List<Deck> LoadAll()

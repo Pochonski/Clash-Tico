@@ -1,7 +1,7 @@
 using UnityEngine;
 using ClashTico.Domain.Enums;
 
-namespace ClashTico.Infrastructure.CardSO
+namespace ClashTico.Infrastructure.CardAssets
 {
     public abstract class CardSO : ScriptableObject
     {

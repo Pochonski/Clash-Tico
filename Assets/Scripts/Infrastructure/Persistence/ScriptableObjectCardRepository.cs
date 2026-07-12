@@ -4,15 +4,19 @@ using ClashTico.Domain.Entities;
 using ClashTico.Domain.Enums;
 using ClashTico.Domain.Repositories;
 using ClashTico.Domain.ValueObjects;
+using CardSO = ClashTico.Infrastructure.CardAssets.CardSO;
+using UnitCardSO = ClashTico.Infrastructure.CardAssets.UnitCardSO;
+using StructureCardSO = ClashTico.Infrastructure.CardAssets.StructureCardSO;
+using SpellCardSO = ClashTico.Infrastructure.CardAssets.SpellCardSO;
 
 namespace ClashTico.Infrastructure.Persistence
 {
     [CreateAssetMenu(fileName = "CardCatalog", menuName = "ClashTico/Card Catalog", order = 4)]
     public class ScriptableObjectCardRepository : ScriptableObject, ICardRepository
     {
-        [SerializeField] private List<CardSO.CardSO> _allCards = new List<CardSO.CardSO>();
+        [SerializeField] private List<CardSO> _allCards = new List<CardSO>();
 
-        public List<CardSO.CardSO> AllCards => _allCards;
+        public List<CardSO> AllCards => _allCards;
 
         public Card GetById(string id)
         {
@@ -34,17 +38,17 @@ namespace ClashTico.Infrastructure.Persistence
             return false;
         }
 
-        private Card CreateDomainCard(CardSO.CardSO so)
+        private Card CreateDomainCard(CardSO so)
         {
-            if (so is CardSO.UnitCardSO unit)
+            if (so is UnitCardSO unit)
             {
                 return new DomainUnitAdapter(so);
             }
-            if (so is CardSO.StructureCardSO structure)
+            if (so is StructureCardSO structure)
             {
                 return new DomainStructureAdapter(so);
             }
-            if (so is CardSO.SpellCardSO spell)
+            if (so is SpellCardSO spell)
             {
                 return new DomainSpellAdapter(so);
             }
@@ -53,31 +57,31 @@ namespace ClashTico.Infrastructure.Persistence
 
         private class DomainGenericAdapter : Card
         {
-            public DomainGenericAdapter(CardSO.CardSO source)
+            public DomainGenericAdapter(CardSO source)
                 : base(source.Id, source.DisplayName, source.ElixirCost, source.LoreText)
             {
                 Source = source;
             }
-            public CardSO.CardSO Source { get; }
+            public CardSO Source { get; }
             public override CardType Type => Source.Type;
         }
 
         private class DomainUnitAdapter : DomainGenericAdapter
         {
-            public DomainUnitAdapter(CardSO.CardSO source) : base(source) { }
-            public new CardSO.UnitCardSO Source => base.Source as CardSO.UnitCardSO;
+            public DomainUnitAdapter(CardSO source) : base(source) { }
+            public new UnitCardSO Source => base.Source as UnitCardSO;
         }
 
         private class DomainStructureAdapter : DomainGenericAdapter
         {
-            public DomainStructureAdapter(CardSO.CardSO source) : base(source) { }
-            public new CardSO.StructureCardSO Source => base.Source as CardSO.StructureCardSO;
+            public DomainStructureAdapter(CardSO source) : base(source) { }
+            public new StructureCardSO Source => base.Source as StructureCardSO;
         }
 
         private class DomainSpellAdapter : DomainGenericAdapter
         {
-            public DomainSpellAdapter(CardSO.CardSO source) : base(source) { }
-            public new CardSO.SpellCardSO Source => base.Source as CardSO.SpellCardSO;
+            public DomainSpellAdapter(CardSO source) : base(source) { }
+            public new SpellCardSO Source => base.Source as SpellCardSO;
         }
     }
 }

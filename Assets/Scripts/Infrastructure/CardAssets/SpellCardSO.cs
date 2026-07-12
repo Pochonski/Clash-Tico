@@ -2,7 +2,7 @@ using UnityEngine;
 using ClashTico.Domain.Enums;
 using ClashTico.Domain.ValueObjects;
 
-namespace ClashTico.Infrastructure.CardSO
+namespace ClashTico.Infrastructure.CardAssets
 {
     [CreateAssetMenu(fileName = "SpellCard", menuName = "ClashTico/Spell Card", order = 2)]
     public class SpellCardSO : CardSO

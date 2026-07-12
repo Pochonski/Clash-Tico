@@ -1,7 +1,7 @@
 ﻿<Solution>
   <Project Path="ClashTico.Domain.csproj" />
   <Project Path="ClashTico.Infrastructure.csproj" />
-  <Project Path="ClashTico.Presentation.csproj" />
   <Project Path="ClashTico.Application.csproj" />
+  <Project Path="ClashTico.Presentation.csproj" />
   <Project Path="ClashTico.Editor.csproj" />
 </Solution>

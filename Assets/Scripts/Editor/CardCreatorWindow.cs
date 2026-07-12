@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEditor;
-using ClashTico.Infrastructure.CardSO;
+using ClashTico.Infrastructure.CardAssets;
 using ClashTico.Infrastructure.Persistence;
 
 namespace ClashTico.Editor
