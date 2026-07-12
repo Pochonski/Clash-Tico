@@ -4,10 +4,7 @@
     "references": [
         "ClashTico.Domain",
         "ClashTico.Application",
-        "ClashTico.Infrastructure",
-        "Unity.Netcode.Runtime",
-        "Unity.Cinemachine",
-        "Unity.InputSystem"
+        "ClashTico.Infrastructure"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

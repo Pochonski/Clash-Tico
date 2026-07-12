@@ -34,7 +34,7 @@ namespace ClashTico.Application.UseCases
             if (card is UnitCardDefinition def)
             {
                 spawnedUnit = def.CreateUnit(position, player.Side);
-                spawnedEvent = new UnitSpawnedEvent(spawnedUnit.Id, cardId, position, player.Side);
+                spawnedEvent = new UnitSpawnedEvent(spawnedUnit.InstanceId, cardId, position, player.Side);
                 return true;
             }
             return false;

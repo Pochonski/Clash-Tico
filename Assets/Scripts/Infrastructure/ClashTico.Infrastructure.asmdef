@@ -3,9 +3,7 @@
     "rootNamespace": "ClashTico.Infrastructure",
     "references": [
         "ClashTico.Domain",
-        "ClashTico.Application",
-        "Unity.Netcode.Runtime",
-        "Unity.Collections"
+        "ClashTico.Application"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

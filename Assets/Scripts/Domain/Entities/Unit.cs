@@ -8,6 +8,7 @@ namespace ClashTico.Domain.Entities
     {
         public override CardType Type => CardType.Unit;
 
+        public Guid InstanceId { get; private set; }
         public int MaxHp { get; private set; }
         public int CurrentHp { get; private set; }
         public Damage AttackDamage { get; private set; }
@@ -29,10 +30,12 @@ namespace ClashTico.Domain.Entities
             float attackSpeed,
             int attackRange,
             TilePosition position,
-            PlayerSide ownerSide)
+            PlayerSide ownerSide,
+            Guid instanceId = default)
             : base(id, displayName, elixirCost, loreText)
         {
             if (maxHp < 1) throw new ArgumentOutOfRangeException(nameof(maxHp));
+            InstanceId = instanceId == Guid.Empty ? Guid.NewGuid() : instanceId;
             MaxHp = maxHp;
             CurrentHp = maxHp;
             AttackDamage = attackDamage;

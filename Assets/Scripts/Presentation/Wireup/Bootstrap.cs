@@ -17,28 +17,15 @@ namespace ClashTico.Presentation.Wireup
         {
             DontDestroyOnLoad(gameObject);
 
-            ICardRepository cardRepo = _cardCatalog;
+            var cardRepo = (ICardRepository)_cardCatalog;
             Context = GameCompositionRoot.Build(cardRepository: cardRepo);
 
             TimeProvider = new UnityTimeProvider();
             InputService = new UnityInputService();
             UINavigation = new SceneUINavigationService();
 
-            Debug.Log("[Bootstrap] GameContext initialized. Cards: " +
+            Debug.Log("[Bootstrap] GameContext initialized. Cards in catalog: " +
                 (_cardCatalog != null ? _cardCatalog.AllCards.Count.ToString() : "0"));
-        }
-
-        private void Update()
-        {
-            if (Context?.TickMatchStateUseCase == null || TimeProvider == null) return;
-            var dummy = new Domain.Entities.Player(
-                System.Guid.NewGuid(),
-                "Local",
-                Domain.Enums.PlayerSide.Left,
-                Domain.ValueObjects.ElixirAmount.Zero,
-                new System.Collections.Generic.List<string>(),
-                isLocal: true);
-            Context.TickMatchStateUseCase.Tick(dummy, TimeProvider.DeltaTime);
         }
     }
 }
