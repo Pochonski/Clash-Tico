@@ -107,6 +107,29 @@ una caminata, es un idle con bobbing.
 - Aclarar **"NOT just bobbing in place, NOT just standing still,
   NOT just swaying"** (negaciones específicas)
 
+### Error 5 — "Back view (we see her back)"
+
+**Síntoma**: la IA muestra al personaje caminando de ESPALDAS (la
+cara NO es visible). El usuario ve "la espalda del personaje".
+
+**Causa raíz**: convención estándar de AI video es "persona caminando
+por una escena lateral — la cámara sigue al personaje desde atrás".
+También: si especificás solo "walking from upper to lower", el modelo
+interpreta que la cámara está adelante del personaje (mirándolo desde
+atrás) en lugar de arriba.
+
+**Fix**:
+1. **Caminar HACIA la cámara** en lugar de "across the frame":
+   **"walking TOWARD THE VIEWER (from the upper portion of the frame
+   toward the lower portion, getting closer to the camera position
+   which is OVER her in top-down view)"**
+2. **Reforzar MUCHAS VECES que vemos su FRENTE**:
+   "The character is FACING THE CAMERA the entire time — we see
+   her FACE looking up at us, her FRONT (chest, hands open palms
+   forward toward us)"
+3. **Negar explícitamente**: "NEVER her back. NEVER from behind.
+   NEVER from profile / side view. NEVER 3/4 angle."
+
 ### Cómo evitar nuevos errores similares
 
 Reglas generales al construir cualquier prompt de animación:
@@ -129,6 +152,10 @@ Reglas generales al construir cualquier prompt de animación:
    mueva, decí "across the frame", "from one side to the other"
 9. **Diferenciar "bobbing" de "walking"**: si querés avanzar,
    especificá desplazamiento de la posición
+10. **Para que el personaje SE VEA DE FRENTE**: caminá HACIA la
+    cámara (no "across the frame"). Decí **"we see her FACE, her
+    FRONT, her open palms toward us"** múltiples veces. Negá
+    explícitamente: "NEVER her back, NEVER from behind, NEVER 3/4"
 
 ### ⚠️ Reglas críticas para AI video
 
@@ -173,50 +200,56 @@ character. There is NO ground plane visible underneath her — she is
 in the air, surrounded only by her mist aura.
 ```
 
-### 🎬 Prompt 2 — WALK (gentle forward bobbing)
+### 🎬 Prompt 2 — WALK (walking toward camera, front-facing)
 
 **Uso**: estado walk, simulando avance claro desde top-down
 
-⚠️ **Doble lección aprendida** (errores reales del usuario):
+⚠️ **Triple lección aprendida** (errores reales del usuario):
 1. "She stays near the center of the frame while swaying" — la IA
    interpretó como "stays in place", no caminó hacia adelante. Fix:
    decir **explícitamente que se mueve a través del frame**.
 2. "The background is static" — la IA agregó un background fijo
    en lugar de ignorarlo. Fix: **eliminar TODA referencia a
-   "background"** (la palabra misma dispara al modelo a generar uno).
-   Usar solo frases negativas: "there is NO background, NO scenery, etc."
+   "background"**.
+3. "Walking left to right" — la IA generó vista de ESPALDAS
+   (la convención de video es caminando alejándose, de espaldas).
+   Fix: **caminar HACIA la cámara (de frente)**, especificando que
+   siempre vemos su CARA / FRENTE / palmas abiertas hacia nosotros,
+   NUNCA su espalda.
 
 ```
-A single female ghost spirit character who is walking forward 
-throughout the entire video (she continuously moves across the frame 
-from one side toward the other side in a CLEAR walking direction — 
-left to right, or top to bottom — visibly progressing each frame, 
-NOT just bobbing in place, NOT just standing still, NOT just 
-swaying — she is genuinely walking forward at a steady pace), 
-viewed from directly above (top-down camera, fixed camera that does 
-NOT move — the camera stays still but the character moves through it 
-from one side to the other). She is wearing a tattered ghostly 
-white dress with ragged hem, long flowing black hair with blue-tinted 
-tips, pale white-cyan skin, hands with palms open, arms swinging 
-slightly with each step in a natural walking rhythm. Her legs 
-visibly alternate forward and back (clear walking motion visible 
-from above — one leg forward, one leg back, repeating). Her hair 
-and dress flow gently backward (away from direction of motion, 
-showing motion trail). The cyan/blue mist at her feet kicks up 
-slightly behind her feet with each step, pulsing stronger with 
-motion. Throughout the entire 4 seconds the walking motion is 
-steady and continuous — she is clearly walking, NOT standing still, 
-NOT just bobbing. There is NO background, NO scenery, NO environment, 
-NO ground plane, NO landscape, NO sky, NO floor, NO walls, NO 
-horizon, NO objects, NO foliage, NO atmosphere, NO scenery at all 
-— the character is the ONLY thing in the frame, isolated, 
+A single female ghost spirit character who is walking TOWARD THE 
+VIEWER throughout the entire video (she continuously moves from 
+the upper portion of the frame toward the lower portion, getting 
+closer to the camera position which is OVER her in top-down view), 
+viewed from DIRECTLY ABOVE in a TOP-DOWN / BIRD'S EYE camera view 
+(camera pointing straight down at her). FIXED camera that does NOT 
+move. The character is FACING THE CAMERA the entire time — we see 
+her FACE looking up at us, her FRONT (chest, hands open palms 
+forward toward us), her eyes visible, her expression visible. 
+NEVER her back. NEVER from behind. NEVER from profile / side view. 
+NEVER 3/4 angle. STRICTLY front view from above, like a Clash Royale 
+character sprite. She is wearing a tattered ghostly white dress 
+with ragged hem, long flowing black hair with blue-tinted tips, 
+pale white-cyan skin, hands with palms open and slightly forward 
+(reaching toward camera/upward), arms swinging slightly with each 
+step in a walking rhythm. Her legs visibly alternate forward and 
+back as she walks toward us (visible from above as alternating 
+left/right leg positions, not side-view stride). Her hair and 
+dress flow gently DOWNWARD (toward camera, away from upper portion, 
+showing motion trail of someone coming toward us). The cyan/blue 
+mist at her feet gets slightly denser as she gets closer. Throughout 
+the entire 4 seconds the walking motion is steady and continuous — 
+she is clearly walking TOWARD US, NOT standing still, NOT just 
+bobbing. The character is the ONLY thing in the frame, isolated, 
 surrounded only by a uniform plain solid color (the same color 
-throughout the entire video, no movement, no scenery shifting). 
-Style: hand-painted game art, painted digital, limited palette 
-(white dress, black hair, cyan/blue mist), bold black outline 
-preserved. Maintain the artwork style without dramatic changes to 
-the character. Camera is locked in top-down view, never moves, never 
-zooms, never pans.
+throughout, no movement, no scenery shifting). There is NO scenery, 
+NO environment, NO ground plane visible underneath her, NO sky, NO 
+floor, NO walls, NO horizon, NO objects, NO foliage, NO atmosphere, 
+NO scenery at all. Style: hand-painted game art, painted digital, 
+limited palette (white dress, black hair, cyan/blue mist), bold 
+black outline preserved. Camera is locked in top-down view, never 
+moves, never zooms, never rotates, never pans.
 ```
 
 ### 🎬 Prompt 3 — ATTACK (aura expanding outward)
