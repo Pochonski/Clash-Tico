@@ -337,16 +337,23 @@ ese fondo. Para sprites de juego **debe haber transparencia real**.
 Si el modelo no soporta transparencia, exportar a PNG y quitar el
 fondo en Photoshop/GIMP/Shoebox.
 
-Ejemplo para **La Llorona** (versión reforzada):
+**Filosofía**: este prompt preserva el 100% del character design del
+illustration. Solo cambia formato (256x256, outline marcado,
+flatshaded). Si el illustration salió bien, el sprite será la versión
+simplificada/pixel-art del mismo character, no algo diferente.
+
+Ejemplo para **La Llorona** (versión con character completo):
 
 ```
-Stylized dark fantasy character sprite, isolated on plain
-transparent/solid color background,
+Stylized dark fantasy character portrait sprite, isolated on plain
+flat solid color background (no scenery, no landscape, no environment,
+no trees, no sky, no ground, no horizon, no moon, no river),
+single character only,
 hand-painted game art,
 inspired by Clash Royale character sprites,
 high silhouette clarity readable at 64x64 px when scaled down,
 slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
-large hands for hand-craft feel,
+larger head and detailed hands for hand-craft feel,
 clean shapes with BOLD BLACK OUTLINE (2-3px thick) for visual
 separation from any game background,
 vivid colors with limited palette:
@@ -356,39 +363,67 @@ vivid colors with limited palette:
 flatshaded volume (3 levels max: shadow, base, highlight),
 for a collectible strategy game character sprite.
 
-Costa Rican folklore character, La Llorona — game sprite for a
-collectible card. SINGLE character, isolated.
+Costa Rican folklore character, La Llorona — single character,
+isolated figure, gameplay-ready game sprite for a collectible card.
 
-Female ghost spirit standing in a translucent floaty pose, wearing a
-tattered ghostly white dress with ragged hem that fades into mist
-near the feet. Long flowing black hair that frames her face and
-spreads at the shoulders. Pale white-cyan skin with sorrowful
-expression — large downcast eyes with faint blue tears, soft
-mournful mouth. Hands open, palms down, fingers spread in a gentle
-reaching pose.
+Female ghost spirit standing in a translucent floaty pose, slightly
+above ground, wearing a tattered ghostly white dress with a ragged
+hem that fades into mist near her feet. Extremely long flowing black
+hair with blue-tinted tips spreading around her shoulders and behind.
+Her hands are open, palms down, fingers splayed in a mournful
+reaching gesture. A glowing cyan/blue mist aura wraps around her
+feet only and rises slightly upward.
 
-A distinct cyan/blue mist ring or aura visible around her feet on
-the ground to indicate the "Llanto Fantasmal" ability. The silhouette
-must be recognizable even in grayscale and even when scaled to
-64x64 px.
+Pale white-cyan skin with sorrowful expression — large downcast
+eyes with faint blue tears, soft mournful mouth. Sad, dignified,
+slightly terrifying.
+
+Never comical. Never a meme. Respectful representation of Costa
+Rican folklore. Approachable, not grotesque. Ethereal and mournful.
 
 Total color count: max 4 colors (white dress, black hair, cyan/blue
-mist, faint blue accents).
+mist, faint blue accents). Other details kept simple.
 
-Background: TRANSPARENT or simple flat single color (no scenery,
-no environment, no characters around, no other objects).
+Silhouette must be recognizable even in grayscale and even when
+scaled to 64x64 px. The cyan/blue mist at the feet should be the
+clearest visual indicator of the "Llanto Fantasmal" ability.
 
-Approachable, not grotesque. Sad and dignified, never comical,
-never meme-like.
+Background: TRANSPARENT (preferred for sprite) OR simple flat
+single solid color (no scenery, no environment, no other objects,
+no other characters). Background color should NOT be white, NOT be
+black, NOT be bright — use a muted dark color (warm dark grey, deep
+navy) if not transparent.
+
+Lighting: front-lit, even illumination, no dramatic shadows, no
+environmental lighting. Subtle ambient occlusion under the feet only
+(if present).
 
 Composition: subject fully inside the frame with margin on all sides
-(no cropping, no head cut off). Padding ~28px.
+(no cropping, no head cut off). Padding ~28px around the figure.
 
-No text, no watermark, no UI elements, no border, no card frame.
+No text, no watermark, no UI elements, no border, no card frame, no
+shadow effects that extend beyond the figure.
 
-Required output: 256x256 px exactly, transparent background,
-PNG with alpha channel.
+Required output: 256x256 px exactly, transparent background (alpha
+channel), PNG format, square aspect.
 ```
+
+### Notas de uso sprite vs illustration
+
+| Característica | Illustration (Prompt 1) | Sprite (Prompt 2) |
+|----------------|--------------------------|--------------------|
+| Resolución | 1024x1024 - 2048x2048 | 256x256 exactos |
+| Outline | Sutil / orgánico | **2-3 px negro grueso** (CLAVE) |
+| Background | Plano sólido o transparente | Transparente (CRÍTICO) |
+| Volumen | 3+ niveles (pictórico) | 3 niveles máximo (plano) |
+| Detalles finos | Permitidos | Simplificados |
+| Propósito | Marketing, splash, loading | Arena de juego |
+| Padding mínimo | 10% alrededor | 11% alrededor (~28 px) |
+| Si fondo no transparente | Aceptable, luego se quita | **NO ACEPTABLE en sprite** |
+
+**Importante**: NO agregues la frase "soft cream or warm grey
+background" al prompt del sprite, porque el modelo va a generarlo.
+Usa solo los colores planos listados arriba o transparencia.
 
 ### Workflow recomendado
 
