@@ -250,7 +250,133 @@ No text, no watermark.
 4. Su pose característica
 5. Detalles culturales a respetar
 
-### Ejemplo completo: La Llorona
+### Variantes de contexto: sprite vs. illustration
+
+**Cada carta tiene 2 prompts generados**: uno para sprite de juego
+(256x256 transparente) y otro para illustration promocional
+(1024x1024 o más, con escena). Los prompts son **separados** porque
+sirven a propósitos diferentes.
+
+#### Prompt 1 — Ilustración de personaje (promotional)
+
+**Uso**: splash screen, loading screen, ficha de carta expandida, marketing
+**Resolución**: 1024x1024 o 2048x2048 px
+
+Ejemplo para **La Llorona**:
+
+```
+Stylized dark fantasy character portrait,
+hand-painted game art,
+inspired by Clash Royale readability and Hades character art,
+high silhouette clarity with flowing dress and trailing mist,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+larger head and hands for emotional expression,
+clean shapes with subtle dark contour for organic feel,
+vivid colors with limited palette: cyan/white dominant (60%+),
+deep blue accents, soft silver highlights,
+flatshaded volume with painterly detail (3+ levels:
+shadow, base, mid, highlight),
+for a collectible strategy game.
+
+Costa Rican folklore character, La Llorona — full body character
+illustration.
+
+Female spirit floating inches above a moonlit tropical forest path,
+wearing a tattered ethereal white dress that trails like fog at the
+hem. Extremely long flowing black hair with blue-tinted tips
+spreading around her shoulders and behind her as if underwater.
+Her hands are open, palms down, fingers splayed in a mournful
+reaching gesture. A glowing cyan/blue mist aura wraps around her
+feet and rises upward.
+
+Expression: sad, dignified, slightly terrifying. Wide downcast eyes
+with faint tears, soft sorrowful mouth. Never comical. Never a meme.
+
+She walks along the bank of an unseen river — implied by the mist.
+Background shows dark tropical trees and a full moon behind her.
+Floating wisps of spirit-light trail in her wake.
+
+Night/nocturnal atmosphere. Tropical Costa Rican forest environment.
+Moonlit and foggy.
+
+Approachable, not grotesque. Ethereal and mournful.
+
+No text, no watermark, no UI elements.
+Recommended size: 1024x1024 or 2048x2048 px.
+Vertical or square composition.
+```
+
+#### Prompt 2 — Sprite de juego (gameplay-ready)
+
+**Uso**: arena de batalla, preview de mano, colección
+**Resolución**: 256x256 px exactos, fondo transparente
+
+Ejemplo para **La Llorona**:
+
+```
+Stylized dark fantasy character sprite,
+hand-painted game art,
+inspired by Clash Royale character sprites,
+high silhouette clarity readable at 64x64 px when scaled down,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+large hands for hand-craft feel,
+clean shapes with BOLD BLACK OUTLINE (2-3px thick) for visual
+separation from any game background,
+vivid colors with limited palette:
+  cyan/white dominant (60%+),
+  deep blue accents,
+  soft silver highlights,
+flatshaded volume (3 levels max: shadow, base, highlight),
+for a collectible strategy game character sprite.
+
+Costa Rican folklore character, La Llorona — game sprite for a
+collectible card.
+
+Female ghost spirit standing in a translucent floaty pose, wearing a
+tattered ghostly white dress with ragged hem that fades into mist
+near the feet. Long flowing black hair that frames her face and
+spreads at the shoulders. Pale white-cyan skin with sorrowful
+expression — large downcast eyes with faint blue tears, soft
+mournful mouth. Hands open, palms down, fingers spread in a gentle
+reaching pose.
+
+A distinct cyan/blue mist ring or aura visible around her feet on
+the ground to indicate the "Llanto Fantasmal" ability. The silhouette
+must be recognizable even in grayscale and even when scaled to
+64x64 px.
+
+Total color count: max 4 colors (white dress, black hair, cyan/blue
+mist, faint blue accents).
+
+Night/nocturnal atmosphere. Soft cream or warm grey background
+(NOT pure white) so the white dress stays visible.
+
+Approachable, not grotesque. Sad and dignified, never comical,
+never meme-like.
+
+No text, no watermark, no UI elements, no border, no card frame.
+Required: 256x256 px exactly, transparent background,
+PNG with alpha channel.
+The character should fit within 200x240 px of the canvas,
+with 28px padding all around.
+```
+
+### Workflow recomendado
+
+1. **Generar prompt 1 (illustration)** primero → más libertad creativa,
+   útil para validar la silueta/identidad a alta resolución
+2. **Usar la illustration como referencia** para el prompt 2 (sprite)
+3. **Generar 3-5 variantes del sprite** con el mismo prompt 2
+4. **Aplicar Checklist §15** antes de aprobar cualquiera
+
+---
+
+### Ejemplo completo: La Llorona (prompt genérico)
+
+> Este es el prompt simplificado cuando solo necesitás una pieza "no
+> específica" (por ejemplo, para probar estilos con una sola imagen).
+> Usá los prompts de arriba si necesitás calidad de sprite o
+> illustration.
 
 ```
 Stylized dark fantasy character,
