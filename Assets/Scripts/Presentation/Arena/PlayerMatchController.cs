@@ -33,7 +33,6 @@ namespace ClashTico.Presentation.Arena
 
         public event Action OnStateChanged;
         public event Action<string> OnCardDeployed;
-        public event Action<string> OnCardDiscarded;
 
         private readonly Dictionary<string, CardDisplayData> _cardData = new Dictionary<string, CardDisplayData>();
 
