@@ -59,7 +59,7 @@ namespace ClashTico.Infrastructure.Persistence
             }
         }
 
-        public void Delete(Guid deckId)
+        public void Delete(string deckId)
         {
             var all = LoadAll();
             all.RemoveAll(d => d.Id == deckId);

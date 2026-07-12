@@ -22,6 +22,6 @@ namespace ClashTico.Application.UseCases
     {
         private readonly IDeckRepository _repo;
         public DeleteDeckUseCase(IDeckRepository repo) { _repo = repo; }
-        public void Execute(System.Guid deckId) => _repo.Delete(deckId);
+        public void Execute(string deckId) => _repo.Delete(deckId);
     }
 }

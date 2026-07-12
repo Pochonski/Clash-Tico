@@ -9,6 +9,6 @@ namespace ClashTico.Domain.Repositories
         List<Deck> LoadAll();
         void Save(Deck deck);
         void SaveAll(IEnumerable<Deck> decks);
-        void Delete(Guid deckId);
+        void Delete(string deckId);
     }
 }

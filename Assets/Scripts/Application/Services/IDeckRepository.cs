@@ -7,6 +7,6 @@ namespace ClashTico.Application.Services
     {
         List<Deck> LoadAll();
         void Save(Deck deck);
-        void Delete(System.Guid deckId);
+        void Delete(string deckId);
     }
 }
