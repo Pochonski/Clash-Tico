@@ -1,9 +1,80 @@
 # PHASE 02 — Mano de cartas + Spawn desde Click + Elixir
 
 ⏱️ **Tiempo estimado**: 1.5-2 semanas
-🎯 **Estado**: Pendiente
+🎯 **Estado**: ✅ **Completada** (MVP funcional)
 📌 **Depende de**: Phase 01 (Arena) + Phase-Towers
 ➡️ **Habilita**: Phase 03 (12 cartas jugables)
+
+---
+
+## ✅ Estado de implementación
+
+### Commits entregados
+
+| # | Commit | Descripción |
+|---|---|---|
+| 1 | `c3307d5` | Domain: MatchDeck, Hand, DeckService |
+| 2 | `c3307d5` | Application: BuildMatchDeckUseCase, RefillHandUseCase |
+| 3 | `e4c978c` | Presentation: CardView, HandView, ElixirBarView, CardsCanvas |
+| 4 | `5f2dfee` | Presentation: PlacementPreview, HandInputController |
+| 5 | `9d52e90` | Presentation: GameStateController (Setup/Playing/Result) |
+| 6 | `36fccf2` | ArenaController integration (the BIG one) |
+| 7 | `c77beed` | MVP deck = 8 la_llorona (since only 1 sprite exists) |
+
+### Acceptance Criteria alcanzados
+
+| AC | Estado | Notas |
+|---|---|---|
+| AC1 (4 cartas en mano) | ✅ | Hand.MaxSize = 4 |
+| AC2 (elixir regenera) | ✅ | TickElixir en PlayerMatchController |
+| AC3 (click → placement) | ✅ | HandInputController.SelectCard |
+| AC4 (click arena → spawn) | ✅ | HandInputController.OnDeploymentRequested |
+| AC5 (cancel) | ✅ | Click derecho o ESC cancelan |
+| AC6 (elixir insuficiente = atenuada) | ✅ | CardView.SetAffordable(false) → alpha 0.45 |
+| AC7-9 (cartas invocables) | ⚠️ | Solo La Llorona tiene sprite; deck MVP = 8 lloronas |
+| AC10 (zona inválida) | ✅ | IsValidTile valida bounds |
+| AC11 (mazo 8 cartas) | ✅ | Hardcoded en PlayerMatchController._deckCardIds |
+| AC12 (barajado) | ✅ | Fisher-Yates con seed=42 |
+| AC13 (mano inicial) | ✅ | DeckService.SeedInitialHand |
+| AC14 (HUD elixir) | ✅ | ElixirBarView en top-left |
+| AC15 (HUD cartas) | ✅ | HandView en bottom-center |
+| AC16 (carta atenuada) | ✅ | Implementado en CardView |
+| AC17 (highlight selección) | ✅ | SetSelected con borde amarillo + scale 1.15x |
+| AC18 (preview rango) | ✅ | PlacementPreview sigue cursor + tinte rojo si inválido |
+| AC19-22 (deploy integration) | ✅ | ArenaController.HandleDeploymentRequested |
+| AC23-27 (GameState) | ✅ | Setup countdown, Playing, Result con Restart button |
+
+### Known limitations (deferred to Phase 3+)
+
+- ❌ Deck no es interactivo (mazo hardcoded en Inspector)
+- ❌ Solo La Llorona tiene sprite (las otras 11 cartas aún no generadas)
+- ❌ El lado Right es un dummy opponent estático (no hay CPU)
+- ❌ No hay validación de zona de spawn (puede spawnear en el río)
+- ❌ No hay animación al spawnear (la unidad aparece de golpe)
+
+### How to test
+
+1. Abrí Unity, esperá a que termine de compilar
+2. Abrí `Arena.unity`
+3. En el Hierarchy, seleccioná `Bootstrap` → arrastrá `CardCatalog.asset` al campo `_ Card Catalog`
+4. **Play**
+5. Vas a ver:
+   - 3 segundos de countdown ("3", "2", "1", "GO!")
+   - Mano con 4 cartas La Llorona en el bottom
+   - Barra de elixir (5/10) en top-left
+   - Click en una carta → preview aparece, sigue el cursor
+   - Click en una tile válida → spawn La Llorona, gasta elixir
+   - Click derecho o ESC → cancela placement
+   - Elixir regenera a 2.5s/elixir
+   - Cuando un Volcán cae → "WINNER: LEFT/RIGHT" + botón Reiniciar
+   - Click Reiniciar → mazo se rebaraja, todo vuelve a Setup
+
+### Manual step (recomendado)
+
+Para que La Llorona se vea en la mano con sprite AI (no cuadrada):
+1. Abrí `Assets/ScriptableObjects/Cards/la_llorona.asset`
+2. Arrastrá `Assets/Resources/Sprites/Cards/la_llorona.png` al campo `_ Artwork`
+3. (Genera los otros 11 sprites para más variedad)
 
 ---
 
