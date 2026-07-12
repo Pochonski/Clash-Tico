@@ -49,6 +49,10 @@ namespace ClashTico.Presentation.Arena
         [SerializeField] private Vector2Int _princessRightTopPos = new Vector2Int(13, 4);
         [SerializeField] private Vector2Int _princessRightBottomPos = new Vector2Int(13, 19);
 
+        [Header("Unit spawn points (tile coords)")]
+        [SerializeField] private Vector2Int _leftUnitSpawnPos = new Vector2Int(3, 6);
+        [SerializeField] private Vector2Int _rightUnitSpawnPos = new Vector2Int(14, 18);
+
         [Header("Phase 1 demo units (real card stats)")]
         [SerializeField] private string _leftCardId = "la_llorona";
         [SerializeField] private string _rightCardId = "la_cegua";
@@ -175,12 +179,12 @@ namespace ClashTico.Presentation.Arena
             _leftUnit = CreateUnitFromStats("la_llorona", "La Llorona",
                 hp: 1400, dmg: 80, dmgType: DamageType.Physical,
                 moveSpeed: 1.5f, attackSpeed: 1.5f, range: 1,
-                pos: new TilePosition(_leftSpawnX, _leftSpawnY), side: PlayerSide.Left);
+                pos: new TilePosition(_leftUnitSpawnPos.x, _leftUnitSpawnPos.y), side: PlayerSide.Left);
 
             _rightUnit = CreateUnitFromStats("la_cegua", "La Cegua",
                 hp: 600, dmg: 200, dmgType: DamageType.Physical,
                 moveSpeed: 3.0f, attackSpeed: 0.8f, range: 1,
-                pos: new TilePosition(_rightSpawnX, _rightSpawnY), side: PlayerSide.Right);
+                pos: new TilePosition(_rightUnitSpawnPos.x, _rightUnitSpawnPos.y), side: PlayerSide.Right);
 
             _leftView = UnitFactory.Create(_leftUnit, _leftColor, $"Unit_{_leftCardId}");
             _rightView = UnitFactory.Create(_rightUnit, _rightColor, $"Unit_{_rightCardId}");
