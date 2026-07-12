@@ -513,12 +513,20 @@ viewer (away from camera perspective), expressing forward movement.
 Viewed straight from front: legs in front-view stride (visible
 alternating left and right, NOT side-view stride), both feet visible.
 
-Cell 3 (top-right): ATTACK POSE — arms raised slightly UP toward
-viewer (from top-down it looks like arms reaching forward/up in
-gesture), hands open palms forward as if pushing a wave of
-cyan/blue mist OUT toward the viewer (which is the "forward" in
-top-down). Dress and hair flowing backward AWAY from viewer. Eyes
-looking directly at viewer, expression focused and determined.
+Cell 3 (top-right): ATTACK POSE — full casting pose, character
+facing viewer. Arms outstretched HORIZONTALLY to both sides at
+shoulder height (T-pose variation, like a ghost apparition summoning
+an aura), both arms visible extending OUTWARD. Both palms facing
+forward (toward viewer). The cyan/blue mist extends OUTWARD from
+her hands and feet, forming an EXPANDING CIRCULAR AURA that radiates
+away from her body in all directions — the lower half of her body
+(legs) becomes obscured by this expanding fog ring around her feet.
+Head slightly tilted upward, eyes OPEN looking directly at viewer,
+mouth slightly open as if crying out. Hair lifts and spreads wide
+symmetrically away from her face. Dress bottom half is hidden
+inside the expanding cyan/blue fog aura that surrounds her.
+This pose radiates energy outward and visualizes the "Llanto
+Fantasmal" ability creating an aura of slowdown.
 
 Cell 4 (bottom-left): HIT POSE — body recoiling SLIGHTLY backward
 (away from viewer), arms pulled in defensively near chest/center,
@@ -668,15 +676,22 @@ one foot suggesting motion trail.
 **Pose 3 — ATTACK** (FRONT-FACING):
 
 ```
-ATTACK casting pose, top-down view, character faces viewer. Front-
-facing posture: arms raised slightly UP and OUTWARD toward viewer
-(both arms visible, hands open palms toward viewer as if pushing a
-wave forward), the cyan/blue mist extends OUT toward viewer (the
-"forward" in top-down). Dress and hair flowing BACKWARD away from
-viewer, away from camera. Eyes looking directly at viewer, expression
-focused and determined — eyes slightly open (not fully downcast),
-mouth closed with serious intent. This is the moment of releasing
-the "Llanto Fantasmal" ability toward the viewer/forward direction.
+ATTACK casting pose, top-down view, character faces viewer. Arms
+outstretched HORIZONTALLY to both sides at shoulder height (T-pose
+variation, like a ghost apparition summoning an aura around herself),
+both arms visible extending OUTWARD laterally from the body. Both
+palms facing forward (toward viewer). The cyan/blue mist extends
+OUTWARD from her hands and feet, forming an EXPANDING CIRCULAR AURA
+that radiates away from her body in all directions — the lower half
+of her body (legs) is partially obscured by this expanding fog ring
+around her feet. Head slightly tilted upward, eyes OPEN looking
+directly at viewer, mouth slightly open as if crying out in a mournful
+keening. Hair lifts and spreads wide symmetrically away from her
+face. Dress bottom half is hidden inside the expanding cyan/blue
+fog aura that surrounds her. This pose RADIATES ENERGY OUTWARD
+and visually communicates the "Llanto Fantasmal" ability creating
+a slowdown aura around her. This is the moment of releasing the
+ability.
 ```
 
 **Pose 4 — HIT** (FRONT-FACING):
