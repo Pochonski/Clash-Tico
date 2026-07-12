@@ -44,6 +44,45 @@
 | Motion strength | Medium (no demasiado para no destruir outline) |
 | Cámara fija | **Sí** (la cámara NO se mueve — el personaje es el que anima) |
 
+---
+
+## ⚠️ Lecciones aprendidas (errores reales encontrados)
+
+### Error 1 — "Starts from ground, then floats up"
+
+**Síntoma**: la IA interpreta "floating gently up and down" como "el
+character está parado en el suelo y luego sube".
+
+**Causa**: el prompt no dejaba claro que el personaje **ya está
+flotando desde el inicio**.
+
+**Fix**: especificar **"who is ALREADY floating slightly above the
+ground at the start of the video"** + **"There is NO ground plane
+visible underneath her"** + **"she does NOT start standing on the
+ground"**.
+
+### Error 2 — "Starts still, then moves"
+
+**Síntoma**: la IA interpreta "moving forward" como "starts still and
+starts walking".
+
+**Fix**: especificar **"who is ALREADY walking (subtle bobbing motion
+continuing throughout)"** + **"she does NOT start standing on the
+ground — she starts mid-air, mid-stride"**.
+
+### Cómo evitar nuevos errores similares
+
+Reglas generales al construir cualquier prompt de animación:
+
+1. **Anclar el estado inicial explícitamente**: "ALREADY floating",
+   "ALREADY casting", "ALREADY dying"
+2. **Nunca decir qué hace el personaje a lo largo del video** sin
+   decir qué hace al **inicio**
+3. **Negar lo que NO quieres** explícitamente: "there is NO ground
+   plane", "she does NOT start standing"
+4. **Si la pose es específica** (ATTACK T-pose, DEATH translucent),
+   decirla como estado inicial antes de la animación
+
 ### ⚠️ Reglas críticas para AI video
 
 - La **cámara debe estar fija** (top-down sin moverse)
@@ -59,41 +98,62 @@
 
 **Uso**: estado idle, válido para preview de "ella está quieta flotando"
 
+⚠️ **Lección aprendida**: la primera versión decía "floating gently 
+up and down in place" pero el modelo interpretaba "starts standing, 
+then rises up". El fix: dejar explícito que la Llorona **arranca 
+flotando** (no desde el suelo).
+
 ```
-A single female ghost spirit character floating gently up and down 
-in place, viewed from directly above (top-down camera, fixed camera
-that does NOT move). She is wearing a tattered ghostly white dress 
-with ragged hem, long flowing black hair with blue-tinted tips, pale 
-white-cyan skin, hands relaxed at her sides. A glowing cyan/blue mist 
-aura swirls gently and continuously around her feet, pulsing softly. 
-Her hair and dress drift gently as if underwater. Subtle floating 
-motion: she rises about 5% of her height and then descends back, in 
-a slow loop. The cyan/blue mist at her feet breathes brighter then 
-dimmer in sync with her floating motion. Camera is locked in top-down 
-view. Style: hand-painted game art, painted digital, limited palette 
-(white dress, black hair, cyan/blue mist), bold black outline 
-preserved. Maintain the artwork style without dramatic changes to 
-the character.
+A single female ghost spirit character who is ALREADY floating 
+slightly above the ground at the start of the video (she does NOT 
+start standing on the ground — she starts in the air), viewed from 
+directly above (top-down camera, fixed camera that does NOT move). 
+She is wearing a tattered ghostly white dress with ragged hem, long 
+flowing black hair with blue-tinted tips, pale white-cyan skin, 
+hands relaxed at her sides. A glowing cyan/blue mist aura swirls 
+gently and continuously around her feet (always present, NOT 
+expanding outward — she is idle). Her hair and dress drift gently 
+as if underwater. Subtle floating motion continues throughout: she 
+oscillates gently in place — moving up a few pixels then down a few 
+pixels in a slow continuous loop, ALWAYS in the air, NEVER touching 
+the ground. The cyan/blue mist at her feet breathes brighter then 
+dimmer in sync with her floating motion but does NOT expand or 
+contract horizontally. Camera is locked in top-down view. Style: 
+hand-painted game art, painted digital, limited palette (white 
+dress, black hair, cyan/blue mist), bold black outline preserved. 
+Maintain the artwork style without dramatic changes to the 
+character. There is NO ground plane visible underneath her — she is 
+in the air, surrounded only by her mist aura.
 ```
 
 ### 🎬 Prompt 2 — WALK (gentle forward bobbing)
 
 **Uso**: estado walk, simulando avance sutil desde top-down
 
+⚠️ **Misma lección aprendida**: reforzar que el character **ya está**
+flotando + caminando desde el inicio. No aparece de nuevo, no se
+eleva desde el suelo.
+
 ```
-A single female ghost spirit character walking forward with subtle 
-bobbing motion, viewed from directly above (top-down camera, fixed 
-camera that does NOT move). She is wearing a tattered ghostly white 
-dress with ragged hem, long flowing black hair with blue-tinted tips, 
-pale white-cyan skin, hands slightly in walking pose. The character 
-subtly moves forward (slight left-right sway) and the camera does NOT 
-follow — so she seems to glide through the frame staying near center 
-but with slight side sway. Hair and dress drift gently backward 
-(away from camera direction, showing motion trail). The cyan/blue 
-mist at her feet kicks up slightly behind her feet, pulsing stronger 
-on each step. Subtle bouncing motion. Style: hand-painted game art, 
+A single female ghost spirit character who is ALREADY floating 
+slightly above the ground and ALREADY walking (subtle bobbing 
+motion continuing throughout), viewed from directly above (top-down 
+camera, fixed camera that does NOT move). She does NOT start 
+standing on the ground — she starts mid-air, mid-stride. She is 
+wearing a tattered ghostly white dress with ragged hem, long flowing 
+black hair with blue-tinted tips, pale white-cyan skin, hands 
+slightly in walking pose (open palms). The character sways gently 
+side-to-side (small lateral movement suggesting walking) and her 
+body bobs up and down a few pixels in walking rhythm. The camera 
+does NOT follow her — she stays near the center of the frame while 
+swaying, and the background is static. Hair and dress drift gently 
+backward (away from camera direction, showing motion trail). The 
+cyan/blue mist at her feet kicks up slightly behind her feet, 
+pulsing stronger on each step. Subtle bobbing motion only — no big 
+displacement, no zoom, no rotation. Style: hand-painted game art, 
 painted digital, limited palette, bold black outline preserved. 
-Maintain the artwork style. Camera is locked in top-down view.
+Maintain the artwork style. Camera is locked in top-down view. 
+There is NO ground plane visible underneath her — she is in the air.
 ```
 
 ### 🎬 Prompt 3 — ATTACK (aura expanding outward)
