@@ -1,0 +1,363 @@
+# ART BIBLE — Clash Tico
+
+> **El documento más importante del proyecto.**
+> Define cómo se ven TODAS las cartas para que parezcan del mismo
+> universo visual. Sin esto, las 12 cartas se ven como un collage
+> de estilos distintos.
+
+---
+
+## 1. Filosofía visual
+
+**Fantasía oscura estilizada**.
+
+- El juego representa leyendas del folklore costarricense en clave
+  de **fantasy oscuro estilizado**, NO terror realista
+- Buscamos **personajes memorables, expresivos y reconocibles** en
+  una partida rápida (≤ 0.5 segundos de identificación)
+- **Menos es más**: pocos detalles, formas claras, un elemento icónico
+  por carta
+- La oscuridad se siente en paleta y composición, NO en realismo
+
+---
+
+## 2. Proporciones
+
+**Esquema base** (todos los personajes siguen esto):
+
+| Segmento | Proporción | Notas |
+|----------|------------|-------|
+| Cabeza | **30%** | Ligeramente grande para legibilidad |
+| Torso | **30%** | Compacto, ancho útil para usar brazos |
+| Piernas | **40%** | Bases plantadas, estables |
+
+**Variaciones permitidas** (sin romper el universo):
+
+- ✅ **Manos exageradas** (2-3x tamaño realista) — para artesanía visual clara
+- ✅ **Pies grandes** (1.5x) — da peso visual y solidez
+- ✅ **Ojos grandes** — para transmitir emoción rápida
+- ✅ **Cuernos / garras / picos** pueden romper proporciones a propósito
+- ❌ **Cabezas enormes estilo cartoon** (Bob Esponja) — fuera
+- ❌ **Cuerpos realistas** (proporciones anatómicas humanas) — fuera
+
+---
+
+## 3. Nivel de detalle
+
+**Estilo dominante**: **Pintado digital plano** (estilo Clash Royale) con
+influencias de **cel shading**.
+
+- ✓ Colores planos con **sombras pintadas a mano** (NO PBR realista)
+- ✓ Volumen comunicado por **bloques de color**, no por degradés sutiles
+- ✓ Highlights medios (3 niveles máximo: sombra, base, highlight)
+- ✓ Detalles simplificados a **siluetas claras** y elementos icónicos
+- ❌ Materiales PBR / realistas
+- ❌ Gradientes suaves tipo anime
+- ❌ Pintura 100% literal
+
+**Inspiración visual**: Clash Royale, Hades, Slay the Spire,
+Don't Starve, Ori.
+
+---
+
+## 4. Paleta de color
+
+**Paleta unificada** — 3 grupos temáticos:
+
+### Buenos / Protector / Aliado
+
+| Color | Uso |
+|-------|-----|
+| Verde | Naturaleza, aliados, brujas buenas |
+| Azul | Magia, agua, sanación |
+| Blanco | Pureza, fantasmas amistosos, muerte |
+
+### Maligno / Agresivo / Enemigo
+
+| Color | Uso |
+|-------|-----|
+| Rojo | Fuego, Diablo, sangre |
+| Morado | Magia oscura, Pisiuicas |
+| Negro | Tinieblas, Cegua, Muerte |
+
+### Espíritus / Neutral
+
+| Color | Uso |
+|-------|-----|
+| Cian | Aura espiritual, Llorona |
+| Turquesa | Mando místico, Tulevieja |
+| Blanco brillante | Presencia fantasmal |
+
+**Reglas**:
+
+- Cada personaje tiene **1 color DOMINANTE** (60%+ de su superficie)
+- Máximo **2 colores secundarios** (≤ 30% cada uno)
+- Evita más de 4 colores por personaje (rompe la simplicidad)
+
+---
+
+## 5. Contorno
+
+**Regla única: Contorno negro grueso**. Sin excepción.
+
+- Grosor: **2-3 px** en sprite 256x256
+- Color: negro puro (no gris)
+- **Nunca mezclar** con cartas sin contorno o con contorno fino
+- El contorno une el estilo visual y separa personaje del fondo
+
+---
+
+## 6. Materiales visualizados
+
+**Paleta de materiales del juego**:
+
+| Material | Color / tratamiento |
+|----------|---------------------|
+| Madera | Marrón cálido, vetas suaves, ligeramente desaturado |
+| Cuero | Marrón más oscuro, bordes gastados |
+| Tela | Pliegues marcados por sombras pintadas |
+| Musgo | Verde oscuro, creciendo en zonas húmedas |
+| Piedra | Gris frío, bordes irregulares |
+| Fuego espectral | Gradiente de cyan a blanco en bordes, opaco al centro |
+| Metal oxidado | Bronce / hierro con tonos verdes |
+
+Todos los personajes **comparten estos materiales**, no agregan
+materiales nuevos. Esto crea coherencia de mundo.
+
+---
+
+## 7. Regla de silueta (la más importante)
+
+> **Debes reconocer al personaje solo viendo su sombra.**
+
+Inspirado por Blizzard y Supercell. Cada carta tiene **silueta única
+e inmediatamente identificable**.
+
+### Identidad de las 12 cartas (silueta + color + elemento icónico)
+
+| # | Carta | Silueta única | Color dominante | Elemento icónico |
+|---|-------|---------------|-----------------|-------------------|
+| 1 | **La Llorona** | Vestido blanco flotante con cola larga | Blanco / Cian | **Niebla azul a su alrededor** |
+| 2 | **La Cegua** | Mitad mujer / mitad bestia equina, **cabello negro larguísimo** | Negro / Morado oscuro | **Cabeza de caballo en torso superior** |
+| 3 | **El Cadejo** | Enorme perro sombrío con cadenas | Negro | **Ojos rojos brillantes + cadenas en collar** |
+| 4 | **El Pisiuicas** | Humanoide con cuernos y capa que arrastra | Rojo / Negro | **Cuernos de chivo + sonrisa maliciosa** |
+| 5 | **El Duende** | Pequeño jorobado (60% tamaño) | Verde / Marrón | **Sombrero cónico + saco en espalda** |
+| 6 | **La Mona** | Mono con brazos desproporcionadamente largos, espalda encorvada | Negro / Marrón oscuro | **Brazos más largos que su propio cuerpo** |
+| 7 | **La Muerte** | Capucha alta + guadaña grande | Negro | **Túnica larga + cara de esqueleto dentro de capucha** |
+| 8 | **La Carreta** | Carreta de madera con toldo flotando (60%) | Marrón | **Toldo moviéndose solo, sin bueyes** |
+| 9 | **La Tulevieja** | Anciana encorvada con plantas en cabeza | Verde / Turquesa | **Cabello largo plateado + juncos sobre la cabeza** |
+| 10 | **El Jinete Sin Cabeza** | Silueta de jinete + caballo oscuro, **calabaza brillando donde va la cabeza** | Negro + Naranja | **Calabaza iluminada** |
+| 11 | **El Malacrianza** | Toro bravo musculoso | Negro | **Cuernos grandes humeantes + brazalete de runas en pezuña** |
+| 12 | **La Bruja** | Silueta de bruja clásica con escoba horizontal | Morado | **Sombrero picudo grande + escoba bajo los pies** |
+
+**Cada carta cumple la regla 0.5 segundos**: si tapás los colores y solo
+ves siluetas, **sabés cuál es**.
+
+---
+
+## 8. Expresiones
+
+**Estilo elegido: Terror elegante**.
+
+- Expresión seria, ligeramente ominosa
+- Ligeros gestos sutiles (ceja levantada, sonrisa maliciosa)
+- **NO** muecas exageradas (estilo cartoon)
+- **NO** caras inexpresivas (estilo personaje vacío)
+- **SÍ** dignidad + amenaza contenida
+
+---
+
+## 9. Tamaño relativo
+
+Escala base (cuerpo humanoide = 100%):
+
+| Tipo de carta | Tamaño | Ejemplos |
+|---------------|--------|----------|
+| Invocador / Criatura pequeña | 60% | El Duende |
+| Unidad humanoide estándar | 100% | La Cegua, La Tulevieja, El Pisiuicas, La Bruja |
+| Tanque humanoide | 110-125% | La Llorona, El Cadejo, La Muerte |
+| Bestia grande | 130-140% | La Mona, El Malacrianza |
+| Jinete montado | 140% (incluye caballo) | El Jinete Sin Cabeza |
+| Estructura | Variable (no humanoide) | La Carreta |
+
+---
+
+## 10. Animación
+
+**5 estados mínimos** para todas las cartas:
+
+| Estado | Frames | Notas |
+|--------|--------|-------|
+| **Idle** | 4-6 frames en loop | Sutil "respiración" |
+| **Walk** | 6-8 frames en loop | Simétrico (ida/vuelta) |
+| **Attack** | 4-5 frames | Acción clara (ataca o canaliza) |
+| **Hit** | 2-3 frames | Reacción al recibir daño |
+| **Death** | 4-6 frames | Desvanecimiento, no explosión |
+
+**Regla de uniformidad**: todas las cartas tienen **cantidad similar
+de frames por estado** (±2). Esto mantiene el estilo visual uniforme.
+
+Estructuras (La Carreta) tienen solo 2 estados: `idle` y `spawn`.
+
+---
+
+## 11. Reglas del folklore
+
+> **Estas son inviolables.**
+
+- ✓ **Nunca ridiculizar** las leyendas costarricenses
+- ✓ Tratarlas como **fantasía**, no como chiste o meme
+- ✓ Mantener **elementos reconocibles** (bueyes invisibles de la
+  Carreta, calabaza del Jinete, encía de Llorona, cuernos del Pisiuicas)
+- ✓ Cada detalle raro (zoomorfismo, transformación) tiene justificación
+  cultural documentada
+- ✓ **Inyectar respeto**: cada leyenda es parte de la identidad CR
+- ❌ NO convertir leyendas en memes ("La Llorona feliz porque encuentra
+  a sus hijos" — nunca)
+- ❌ NO reducir mitología a chiste cultural
+
+**Las leyendas no son folklore kitsch. Son identidad.**
+
+---
+
+## 12. Prompt maestro para IA generativa
+
+**Cada prompt para generar sprites de cartas DEBE empezar así**:
+
+```
+Stylized dark fantasy character,
+hand-painted game art,
+inspired by Clash Royale readability,
+high silhouette clarity,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+clean shapes with bold black outline (2-3px on 256x256),
+vivid colors with limited palette (1 dominant + 2 secondary max),
+flatshaded volume (3 levels: shadow, base, highlight),
+for a collectible strategy game.
+Costa Rican folklore character, [NOMBRE CARTA].
+[Descripción específica de la carta]
+Night/nocturnal atmosphere.
+Tropical forest environment implied.
+Approachable, not grotesque.
+No text, no watermark.
+```
+
+**Después del prompt maestro**, agregas:
+
+1. Nombre del personaje
+2. Su elemento icónico (silueta + accesorio único)
+3. Su color dominante
+4. Su pose característica
+5. Detalles culturales a respetar
+
+### Ejemplo completo: La Llorona
+
+```
+Stylized dark fantasy character,
+hand-painted game art,
+inspired by Clash Royale readability,
+high silhouette clarity,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+clean shapes with bold black outline (2-3px on 256x256),
+vivid colors with limited palette (1 dominant + 2 secondary max),
+flatshaded volume (3 levels: shadow, base, highlight),
+for a collectible strategy game.
+Costa Rican folklore character, La Llorona.
+Female spirit in tattered white dress with long flowing black hair.
+Glowing blue mist aura around her.
+Hands open in mournful gesture.
+Cyan/white dominant color, deep blue accents.
+Night/nocturnal atmosphere.
+Tropical forest environment implied.
+Approachable, not grotesque.
+No text, no watermark.
+```
+
+### Ejemplo completo: La Cegua
+
+```
+Stylized dark fantasy character,
+hand-painted game art,
+inspired by Clash Royale readability,
+high silhouette clarity,
+slightly exaggerated proportions (head 30%, torso 30%, legs 40%),
+clean shapes with bold black outline (2-3px on 256x256),
+vivid colors with limited palette (1 dominant + 2 secondary max),
+flatshaded volume (3 levels: shadow, base, highlight),
+for a collectible strategy game.
+Costa Rican folklore character, La Cegua.
+Half woman, half horse beast. Upper body: beautiful human woman with
+very long black hair. Lower body: equine body with hooves and tail.
+Grotesque seductive smile, glowing eyes.
+Black/dark purple dominant, white accents on face and chest.
+Running pose, galloping motion.
+Approachable, not grotesque.
+No text, no watermark.
+```
+
+---
+
+## 13. Regla de identidad (0.5 segundos)
+
+> Cada carta debe poder **identificarse en menos de 0.5 segundos**.
+
+Implica:
+
+1. **Silueta única** — visualizada en tabla §7
+2. **Color dominante** — visualizada en tabla §7
+3. **Elemento icónico** — visualizado en tabla §7
+
+### Test de identidad
+
+Al generar cada carta, validar mentalmente estas 3 preguntas:
+
+> "Si tapo el color y veo solo silueta, ¿sé qué carta es?"
+> "Si tapo los detalles y veo solo el color dominante, ¿la reconozco?"
+> "Si veo el elemento icónico solo, ¿lo asocio a esta carta?"
+
+Si alguna respuesta es **NO**, ajustar el sprite.
+
+---
+
+## 14. Aplicación por contexto
+
+| Contexto | Adaptación |
+|----------|-----------|
+| **In-game (arena)** | Sprite 256x256, fondo transparente, 4 estados anim |
+| **Card preview (mano)** | Mismo sprite + elixir cost badge |
+| **Card collection (galería)** | Mismo sprite + descripción lore |
+| **Splash screen / loading** | Mismo sprite + ilustración expandida del personaje |
+| **Marketing (itch.io)** | Versión sin outline para fondos oscuros |
+
+---
+
+## 15. Checklist de aprobación de sprite
+
+Antes de aprobar un sprite generado, verificar:
+
+- [ ] Cumple proporciones §2 (cabeza 30% / torso 30% / piernas 40%)
+- [ ] Sigue paleta §4 (1 dominante + máx 2 secundarios)
+- [ ] Tiene contorno negro grueso §5
+- [ ] Silueta reconocible en sombra §7
+- [ ] Elemento icónico presente §7
+- [ ] Tamaño relativo correcto §9
+- [ ] Expresión "terror elegante" §8
+- [ ] Sin elementos que ridiculicen la leyenda §11
+- [ ] Prompt sigue la plantilla §12
+- [ ] Pasa "Test de identidad" §13
+- [ ] Sin texto, sin watermark
+- [ ] Formato 256x256 px transparente
+
+**Si falla en algo, regenerar con prompt ajustado.**
+
+---
+
+## 📚 Documentos relacionados
+
+- [`02-CARDS-CATALOG.md`](./02-CARDS-CATALOG.md) — Las 12 cartas con clase y mecánica
+- [`08-CLASSES.md`](./08-CLASSES.md) — Sistema de clases (rol y stats)
+- [`phases/PHASE-07.md`](./phases/PHASE-07.md) — Fase donde se genera el arte final
+
+---
+
+**Última actualización**: setup inicial del proyecto

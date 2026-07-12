@@ -98,15 +98,23 @@ integradas. Visualmente, el juego se ve **coherente y atmosférico**.
 
 ### Generación
 
-1. [ ] Definir la paleta nocturna con códigos hex (documentar en
-   `Assets/Docs/08-VISUAL-STYLE.md`)
-2. [ ] Crear **prompts de generación** para cada una de las 12 cartas
-   (largo, detalle visual, ángulos)
-3. [ ] Generar 3-5 variantes por carta con DALL-E/Midjourney/Stable
-   Diffusion
+> **IMPORTANTE**: las decisiones de estilo visual ya están documentadas
+> en [`Assets/Docs/ART_BIBLE.md`](../ART_BIBLE.md). No redefinir paleta,
+> proporciones, contorno, ni siluetas aquí — usar ese documento como
+> fuente única.
+
+1. [ ] Leer [`Assets/Docs/ART_BIBLE.md`](../ART_BIBLE.md) completamente
+2. [ ] Para cada carta, usar el **prompt maestro** definido en §12
+   del ART_BIBLE + la información específica de la carta (silueta,
+   color, elemento icónico) de la tabla §7
+3. [ ] Generar 3-5 variantes por carta con DALL-E / Midjourney /
+   Stable Diffusion
 4. [ ] Guardar variantes en `Assets/Sprites/Raw/CardName_V{n}.png`
-5. [ ] Elegir mejor variante por carta
-6. [ ] Generar 3-5 variantes para cada estructura ambiental (4
+5. [ ] Aplicar el **Checklist §15** del ART_BIBLE para cada sprite
+6. [ ] Validar el **Test de identidad** de §13 (silueta única +
+   color dominante + elemento icónico en <0.5s)
+7. [ ] Elegir mejor variante por carta
+8. [ ] Generar 3-5 variantes para cada estructura ambiental (4
    estructuras)
 
 ### Post-procesado
