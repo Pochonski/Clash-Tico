@@ -17,14 +17,13 @@ namespace ClashTico.Presentation.Arena
         [SerializeField] private int _heightTiles = 24;
 
         [Header("Arena visual")]
-        [SerializeField] private Sprite _arenaSprite;
-        [SerializeField] private Color _floorFallbackColor = new Color(0.22f, 0.32f, 0.18f);
+        [SerializeField] private GameObject _arenaPrefab;
 
-        [Header("Tower sprites")]
-        [SerializeField] private Sprite _volcanoLeftSprite;
-        [SerializeField] private Sprite _volcanoRightSprite;
-        [SerializeField] private Sprite _archerTowerLeftSprite;
-        [SerializeField] private Sprite _archerTowerRightSprite;
+        [Header("Tower prefabs")]
+        [SerializeField] private GameObject _volcanoGreenPrefab;
+        [SerializeField] private GameObject _volcanoRedPrefab;
+        [SerializeField] private GameObject _towerGreenPrefab;
+        [SerializeField] private GameObject _towerRedPrefab;
 
         [Header("Player levels (MVP: hardcoded)")]
         [SerializeField] private int _leftPlayerLevel = 1;
@@ -54,8 +53,8 @@ namespace ClashTico.Presentation.Arena
         [SerializeField] private string _rightDummyCardId = "la_cegua";
 
         [Header("Colors (fallback for placeholder sprites)")]
-        [SerializeField] private Color _leftColor = new Color(0.30f, 0.70f, 1.00f);
-        [SerializeField] private Color _rightColor = new Color(1.00f, 0.30f, 0.30f);
+        [SerializeField] private Color _leftColor = new Color(0.20f, 0.80f, 0.20f);
+        [SerializeField] private Color _rightColor = new Color(1.00f, 0.20f, 0.20f);
 
         [Header("Phase 2 components (auto-created if null)")]
         [SerializeField] private PlayerMatchController _playerMatch;
@@ -101,7 +100,6 @@ namespace ClashTico.Presentation.Arena
                 enabled = false;
                 return;
             }
-            LoadSpritesFromResources();
             EnsurePhase2Components();
             BuildArena();
             WirePhase2Events();
@@ -178,41 +176,89 @@ namespace ClashTico.Presentation.Arena
             _cardsCanvas.ElixirBar.SetElixir(_playerMatch.ElixirAmount, _playerMatch.MaxElixir);
         }
 
+        private void SetupCamera()
+        {
+            var cam = Camera.main;
+            if (cam == null) return;
+            cam.orthographic = false;
+            var center = new Vector3(_widthTiles / 2f, 0f, _heightTiles / 2f);
+            cam.transform.position = center + new Vector3(0f, 28f, -18f);
+            cam.transform.LookAt(center);
+            cam.fieldOfView = 50f;
+        }
+
         private void BuildArena()
         {
+            SetupCamera();
+            DestroyLegacySprites();
             CreateFloor();
             SpawnAllTowers();
             SpawnDummyOpponent();
             RefreshPlayerUI();
         }
 
+        private void DestroyLegacySprites()
+        {
+            var allRoot = gameObject.scene.GetRootGameObjects();
+            var count = 0;
+            foreach (var go in allRoot)
+            {
+                if (go == gameObject || go.GetComponent<Camera>() != null) continue;
+                if (go.GetComponent<SpriteRenderer>() != null ||
+                    go.name == "arena" || go.name.StartsWith("arena ("))
+                {
+                    Object.DestroyImmediate(go);
+                    count++;
+                }
+            }
+            Debug.Log($"[Arena] Destroyed {count} legacy/dynamic objects.");
+        }
+
         private void CreateFloor()
         {
-            if (_arenaSprite != null)
+            if (_arenaPrefab != null)
             {
-                Vector2 spriteSize = _arenaSprite.rect.size;
-                float ppu = _arenaSprite.pixelsPerUnit;
-                Vector2 naturalSize = new Vector2(spriteSize.x / ppu, spriteSize.y / ppu);
-
-                var arena = new GameObject("Arena");
-                var sr = arena.AddComponent<SpriteRenderer>();
-                sr.sprite = _arenaSprite;
-                sr.color = Color.white;
-                sr.sortingOrder = -1;
-                arena.transform.localScale = new Vector3(
-                    _widthTiles / Mathf.Max(0.001f, naturalSize.x),
-                    _heightTiles / Mathf.Max(0.001f, naturalSize.y),
-                    1f);
-                arena.transform.position = new Vector3(_widthTiles / 2f, _heightTiles / 2f, 0f);
+                var arena = Instantiate(_arenaPrefab);
+                arena.name = "Arena_3D";
+                arena.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+                var mr = arena.GetComponentInChildren<MeshRenderer>();
+                if (mr != null)
+                {
+                    var b0 = mr.bounds;
+                    Debug.Log($"[Arena] Original bounds: center={b0.center} size={b0.size} min={b0.min} max={b0.max}");
+                    float multiplier;
+                    if (b0.size.x < 0.01f || b0.size.z < 0.01f)
+                        multiplier = 20f;
+                    else
+                    {
+                        float scaleX = _widthTiles / b0.size.x;
+                        float scaleZ = _heightTiles / b0.size.z;
+                        multiplier = Mathf.Max(scaleX, scaleZ) * 1.5f;
+                    }
+                    Vector3 currentScale = arena.transform.localScale;
+                    float finalScale = currentScale.x * multiplier;
+                    arena.transform.localScale = new Vector3(finalScale, finalScale, finalScale);
+                    var b1 = mr.bounds;
+                    Debug.Log($"[Arena] Scaled x{finalScale}: bounds={b1.center}/{b1.size} min.y={b1.min.y}");
+                    arena.transform.position = new Vector3(_widthTiles / 2f, -b1.min.y, _heightTiles / 2f);
+                    var b2 = mr.bounds;
+                    Debug.Log($"[Arena] Final bounds: center={b2.center} size={b2.size} pos={arena.transform.position}");
+                }
+                else
+                {
+                    Debug.LogWarning("[Arena] Arena_3D has no MeshRenderer!");
+                    arena.transform.position = new Vector3(_widthTiles / 2f, 0f, _heightTiles / 2f);
+                }
             }
             else
             {
-                UnitFactory.CreateFloor(_widthTiles, _heightTiles, _floorFallbackColor);
+                Debug.LogWarning("[Arena] _arenaPrefab is null!");
             }
         }
 
         private void SpawnAllTowers()
         {
+            Debug.Log("[Arena] Spawning towers...");
             _kingLeft = CreateTower("king_left", "Volcán Rey Izquierdo",
                 TowerType.Corona, _kingHp, _kingDamage, _kingRange,
                 new TilePosition(_kingLeftPos.x, _kingLeftPos.y), PlayerSide.Left);
@@ -222,7 +268,6 @@ namespace ClashTico.Presentation.Arena
             _princessLeftBottom = CreateTower("princess_left_bottom", "Princesa Inferior Izquierda",
                 TowerType.Aldea, _princessHp, _princessDamage, _princessRange,
                 new TilePosition(_princessLeftBottomPos.x, _princessLeftBottomPos.y), PlayerSide.Left);
-
             _kingRight = CreateTower("king_right", "Volcán Rey Derecho",
                 TowerType.Corona, _kingHp, _kingDamage, _kingRange,
                 new TilePosition(_kingRightPos.x, _kingRightPos.y), PlayerSide.Right);
@@ -233,16 +278,23 @@ namespace ClashTico.Presentation.Arena
                 TowerType.Aldea, _princessHp, _princessDamage, _princessRange,
                 new TilePosition(_princessRightBottomPos.x, _princessRightBottomPos.y), PlayerSide.Right);
 
-            _kingLeftView = TowerFactory.Create(_kingLeft, _volcanoLeftSprite, _leftColor, "Tower_King_Left");
-            _princessLeftTopView = TowerFactory.Create(_princessLeftTop, _archerTowerLeftSprite, _leftColor, "Tower_Princess_Left_Top");
-            _princessLeftBottomView = TowerFactory.Create(_princessLeftBottom, _archerTowerLeftSprite, _leftColor, "Tower_Princess_Left_Bottom");
+            Debug.Log($"[Arena] Tower prefabs: V={_volcanoGreenPrefab?.name}, R={_towerRedPrefab?.name}");
+            _kingLeftView = TowerFactory.Create(_kingLeft, _volcanoGreenPrefab, _leftColor, "Tower_King_Green");
+            _princessLeftTopView = TowerFactory.Create(_princessLeftTop, _towerGreenPrefab, _leftColor, "Tower_Princess_Green_Top");
+            _princessLeftBottomView = TowerFactory.Create(_princessLeftBottom, _towerGreenPrefab, _leftColor, "Tower_Princess_Green_Bottom");
 
-            _kingRightView = TowerFactory.Create(_kingRight, _volcanoRightSprite, _rightColor, "Tower_King_Right");
-            _princessRightTopView = TowerFactory.Create(_princessRightTop, _archerTowerRightSprite, _rightColor, "Tower_Princess_Right_Top");
-            _princessRightBottomView = TowerFactory.Create(_princessRightBottom, _archerTowerRightSprite, _rightColor, "Tower_Princess_Right_Bottom");
+            _kingRightView = TowerFactory.Create(_kingRight, _volcanoRedPrefab, _rightColor, "Tower_King_Red");
+            _princessRightTopView = TowerFactory.Create(_princessRightTop, _towerRedPrefab, _rightColor, "Tower_Princess_Red_Top");
+            _princessRightBottomView = TowerFactory.Create(_princessRightBottom, _towerRedPrefab, _rightColor, "Tower_Princess_Red_Bottom");
 
             _kingLeftActivated = false;
             _kingRightActivated = false;
+
+            foreach (var v in new[] { _kingLeftView, _princessLeftTopView, _princessLeftBottomView, _kingRightView, _princessRightTopView, _princessRightBottomView })
+            {
+                if (v == null) Debug.LogWarning("[Arena] A tower view is null!");
+                else Debug.Log($"[Arena] Tower {v.name} at {v.transform.position} has renderer: {v.GetComponentInChildren<MeshRenderer>() != null}");
+            }
         }
 
         private Tower CreateTower(string id, string displayName, TowerType kind,
@@ -280,28 +332,6 @@ namespace ClashTico.Presentation.Arena
             Debug.Log($"[Arena] Princesses (active): Princess_L_Top HP={_princessLeftTop.MaxHp}, Princess_L_Bot HP={_princessLeftBottom.MaxHp}, Princess_R_Top HP={_princessRightTop.MaxHp}, Princess_R_Bot HP={_princessRightBottom.MaxHp}");
             Debug.Log($"[Arena] Dummy opponent: {_rightUnit.DisplayName} HP={_rightUnit.MaxHp}");
             Debug.Log($"[Arena] Player hand: {_playerMatch.Hand.Count} cards, deck remaining: {_playerMatch.Deck.Count}");
-        }
-
-        private void LoadSpritesFromResources()
-        {
-            if (_arenaSprite == null)
-                _arenaSprite = Resources.Load<Sprite>("Sprites/Environment/arena");
-            if (_volcanoLeftSprite == null)
-                _volcanoLeftSprite = Resources.Load<Sprite>("Sprites/Towers/volcano_left");
-            if (_volcanoRightSprite == null)
-                _volcanoRightSprite = Resources.Load<Sprite>("Sprites/Towers/volcano_right");
-            if (_archerTowerLeftSprite == null)
-                _archerTowerLeftSprite = Resources.Load<Sprite>("Sprites/Towers/archer_tower_left");
-            if (_archerTowerRightSprite == null)
-                _archerTowerRightSprite = Resources.Load<Sprite>("Sprites/Towers/archer_tower_right");
-
-            int loaded = 0;
-            if (_arenaSprite != null) loaded++;
-            if (_volcanoLeftSprite != null) loaded++;
-            if (_volcanoRightSprite != null) loaded++;
-            if (_archerTowerLeftSprite != null) loaded++;
-            if (_archerTowerRightSprite != null) loaded++;
-            Debug.Log($"[Arena] Loaded {loaded}/5 sprites from Resources");
         }
 
         private void Update()

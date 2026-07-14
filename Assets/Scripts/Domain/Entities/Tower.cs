@@ -4,7 +4,7 @@ using ClashTico.Domain.ValueObjects;
 
 namespace ClashTico.Domain.Entities
 {
-    public class Tower : Card
+    public class Tower : Card, IDamageable
     {
         public const int MIN_LEVEL = 1;
         public const int MAX_LEVEL = 14;

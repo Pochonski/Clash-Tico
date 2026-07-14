@@ -6,23 +6,19 @@ namespace ClashTico.Presentation.Towers
 {
     public static class TowerFactory
     {
-        private const float BODY_PIXELS_PER_UNIT = 64f;
         private const float BAR_PIXELS_PER_UNIT = 100f;
 
-        private static Sprite _bodySprite;
         private static Sprite _barBgSprite;
         private static Sprite _barFillSprite;
 
-        public static TowerView Create(Tower model, Sprite sprite, Color tint, string name = "Tower")
+        public static TowerView Create(Tower model, GameObject prefab, Color tint, string name = "Tower")
         {
-            EnsureSprites();
+            EnsureBarSprites();
 
-            var root = new GameObject(name);
-            var sr = root.AddComponent<SpriteRenderer>();
-            sr.sprite = sprite != null ? sprite : _bodySprite;
-            sr.color = sprite != null ? Color.white : tint;
-            sr.sortingOrder = 1;
-            root.transform.localScale = new Vector3(1.6f, 1.6f, 1f);
+            var root = Object.Instantiate(prefab);
+            root.name = name;
+            var p = model.Position;
+            root.transform.position = new Vector3(p.X, 0f, p.Y);
 
             var bar = CreateBar(root.transform, tint);
             var view = root.AddComponent<TowerView>();
@@ -34,7 +30,7 @@ namespace ClashTico.Presentation.Towers
         {
             var bg = new GameObject("BarBg");
             bg.transform.SetParent(parent, false);
-            bg.transform.localPosition = new Vector3(0f, 1.05f, 0f);
+            bg.transform.localPosition = new Vector3(0f, 1.5f, 0f);
             bg.transform.localScale = new Vector3(1.4f, 1f, 1f);
             var bgSr = bg.AddComponent<SpriteRenderer>();
             bgSr.sprite = _barBgSprite;
@@ -53,10 +49,9 @@ namespace ClashTico.Presentation.Towers
             return bg;
         }
 
-        private static void EnsureSprites()
+        private static void EnsureBarSprites()
         {
-            if (_bodySprite != null) return;
-            _bodySprite = CreateSquareSprite(64, 64, Color.white, BODY_PIXELS_PER_UNIT, new Vector2(0.5f, 0.5f));
+            if (_barBgSprite != null) return;
             _barBgSprite = CreateSquareSprite(80, 10, Color.white, BAR_PIXELS_PER_UNIT, new Vector2(0.5f, 0.5f));
             _barFillSprite = CreateSquareSprite(80, 10, Color.white, BAR_PIXELS_PER_UNIT, new Vector2(0f, 0.5f));
         }

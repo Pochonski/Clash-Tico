@@ -5,19 +5,19 @@ namespace ClashTico.Presentation.Units
 {
     public class HealthBarView : MonoBehaviour
     {
-        private Unit _unit;
+        private IDamageable _target;
         private Transform _fill;
 
-        public void Bind(Unit unit)
+        public void Bind(IDamageable target)
         {
-            _unit = unit;
+            _target = target;
             _fill = transform.Find("BarFill");
         }
 
         private void LateUpdate()
         {
-            if (_unit == null || _fill == null) return;
-            float ratio = _unit.MaxHp > 0 ? Mathf.Clamp01((float)_unit.CurrentHp / _unit.MaxHp) : 0f;
+            if (_target == null || _fill == null) return;
+            float ratio = _target.MaxHp > 0 ? Mathf.Clamp01((float)_target.CurrentHp / _target.MaxHp) : 0f;
             _fill.localScale = new Vector3(ratio, 1f, 1f);
             var sr = _fill.GetComponent<SpriteRenderer>();
             if (sr != null)

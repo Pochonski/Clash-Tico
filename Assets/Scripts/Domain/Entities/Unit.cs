@@ -4,7 +4,7 @@ using ClashTico.Domain.ValueObjects;
 
 namespace ClashTico.Domain.Entities
 {
-    public class Unit : Card
+    public class Unit : Card, IDamageable
     {
         public override CardType Type => CardType.Unit;
 

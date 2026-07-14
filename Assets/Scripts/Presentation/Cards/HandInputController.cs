@@ -25,6 +25,17 @@ namespace ClashTico.Presentation.Cards
         public bool IsPlacing => _state == InputState.Placing;
         public string SelectedCardId => _selectedCardId;
 
+        private void Awake()
+        {
+            if (_placementPreview == null)
+            {
+                var go = new GameObject("PlacementPreview");
+                go.transform.SetParent(transform);
+                _placementPreview = go.AddComponent<PlacementPreview>();
+                _placementPreview.Build();
+            }
+        }
+
         private void Update()
         {
             if (_state == InputState.Placing)
@@ -95,18 +106,19 @@ namespace ClashTico.Presentation.Cards
         private Vector3 GetMouseWorldPosition()
         {
             if (_arenaCamera == null) _arenaCamera = Camera.main;
-            if (Mouse.current == null) return Vector3.zero;
+            if (Mouse.current == null || _arenaCamera == null) return Vector3.zero;
             Vector2 mouse = Mouse.current.position.ReadValue();
-            float z = -(_arenaCamera != null ? _arenaCamera.transform.position.z : 10f);
-            return _arenaCamera != null
-                ? _arenaCamera.ScreenToWorldPoint(new Vector3(mouse.x, mouse.y, z))
-                : new Vector3(mouse.x, mouse.y, 0f);
+            var ray = _arenaCamera.ScreenPointToRay(new Vector3(mouse.x, mouse.y, 0f));
+            var plane = new Plane(Vector3.up, Vector3.zero);
+            if (plane.Raycast(ray, out float enter))
+                return ray.GetPoint(enter);
+            return Vector3.zero;
         }
 
         private TilePosition GetTileFromMouse()
         {
             Vector3 worldPos = GetMouseWorldPosition();
-            return new TilePosition(Mathf.RoundToInt(worldPos.x), Mathf.RoundToInt(worldPos.y));
+            return new TilePosition(Mathf.RoundToInt(worldPos.x), Mathf.RoundToInt(worldPos.z));
         }
 
         private bool IsValidTile(TilePosition tile)

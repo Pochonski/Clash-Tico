@@ -7,20 +7,18 @@ namespace ClashTico.Presentation.Units
 {
     public static class UnitFactory
     {
-        private const float BODY_PIXELS_PER_UNIT = 64f;
         private const float BAR_PIXELS_PER_UNIT = 100f;
 
-        private static Sprite _bodySprite;
         private static Sprite _barBgSprite;
         private static Sprite _barFillSprite;
 
         public static UnitView Create(Unit model, Color tint, string name = "Unit")
         {
-            EnsureSprites();
+            EnsureBarSprites();
 
             var root = new GameObject(name);
             var sr = root.AddComponent<SpriteRenderer>();
-            sr.sprite = _bodySprite;
+            sr.sprite = CreatePlaceholderSprite();
             sr.color = tint;
             sr.sortingOrder = 1;
             root.transform.localScale = new Vector3(0.9f, 0.9f, 1f);
@@ -53,38 +51,22 @@ namespace ClashTico.Presentation.Units
             return bg;
         }
 
-        public static GameObject CreateFloor(int widthTiles, int heightTiles, Color color)
+        private static Sprite CreatePlaceholderSprite()
         {
-            EnsureSprites();
-            var floor = new GameObject("Floor");
-            var sr = floor.AddComponent<SpriteRenderer>();
-            sr.sprite = _bodySprite;
-            sr.color = color;
-            sr.sortingOrder = 0;
-            float worldW = widthTiles * (64f / BODY_PIXELS_PER_UNIT);
-            float worldH = heightTiles * (64f / BODY_PIXELS_PER_UNIT);
-            floor.transform.localScale = new Vector3(worldW, worldH, 1f);
-            floor.transform.position = new Vector3(widthTiles / 2f, heightTiles / 2f, 0f);
-            return floor;
+            var tex = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            var pixels = new Color[64 * 64];
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = Color.white;
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            tex.name = "UnitPlaceholderSprite";
+            return Sprite.Create(tex, new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 64f);
         }
 
-        public static GameObject CreateSpawnMarker(TilePosition tile, Color color, string label)
+        private static void EnsureBarSprites()
         {
-            EnsureSprites();
-            var marker = new GameObject($"Spawn_{label}");
-            var sr = marker.AddComponent<SpriteRenderer>();
-            sr.sprite = _bodySprite;
-            sr.color = new Color(color.r, color.g, color.b, 0.25f);
-            sr.sortingOrder = 0;
-            marker.transform.localScale = new Vector3(0.9f, 0.9f, 1f);
-            marker.transform.position = new Vector3(tile.X, tile.Y, 0f);
-            return marker;
-        }
-
-        private static void EnsureSprites()
-        {
-            if (_bodySprite != null) return;
-            _bodySprite = CreateSquareSprite(64, 64, Color.white, BODY_PIXELS_PER_UNIT, new Vector2(0.5f, 0.5f));
+            if (_barBgSprite != null) return;
             _barBgSprite = CreateSquareSprite(80, 10, Color.white, BAR_PIXELS_PER_UNIT, new Vector2(0.5f, 0.5f));
             _barFillSprite = CreateSquareSprite(80, 10, Color.white, BAR_PIXELS_PER_UNIT, new Vector2(0f, 0.5f));
         }

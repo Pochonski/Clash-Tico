@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 namespace ClashTico.Presentation.Cards
@@ -40,7 +41,7 @@ namespace ClashTico.Presentation.Cards
             var esGo = new GameObject("EventSystem");
             esGo.transform.SetParent(transform, false);
             esGo.AddComponent<EventSystem>();
-            esGo.AddComponent<StandaloneInputModule>();
+            esGo.AddComponent<InputSystemUIInputModule>();
         }
 
         private void BuildElixirBar()

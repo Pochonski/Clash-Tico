@@ -11,14 +11,15 @@ namespace ClashTico.Presentation.Units
         {
             Model = unit;
             var p = unit.Position;
-            transform.position = new Vector3(p.X, p.Y, 0f);
+            transform.position = new Vector3(p.X, 0f, p.Y);
+            GetComponentInChildren<HealthBarView>()?.Bind(unit);
         }
 
         private void LateUpdate()
         {
             if (Model == null || Model.IsDead) return;
             var p = Model.Position;
-            transform.position = new Vector3(p.X, p.Y, transform.position.z);
+            transform.position = new Vector3(p.X, 0f, p.Y);
         }
     }
 }
